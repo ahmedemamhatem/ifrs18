@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -46,19 +46,21 @@ jobs:
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
       - name: Install bench
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libcups2-dev mariadb-client libmariadb-dev pkg-config
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libcups2-dev mariadb-client libmariadb-dev pkg-config
           npm install -g yarn
-          pip install frappe-bench uv
+          pip install -q frappe-bench uv
+          # recent clients require TLS, which the MariaDB 10.6 container does not offer
+          printf '[client]\nskip-ssl\n' > ~/.my.cnf
           mariadb -h 127.0.0.1 -uroot -proot -e "SET GLOBAL character_set_server='utf8mb4'; SET GLOBAL collation_server='utf8mb4_unicode_ci'"
           bench init --skip-redis-config-generation --skip-assets --frappe-branch ${{ matrix.branch }} --python "$(which python)" ~/frappe-bench
       - name: Install apps
