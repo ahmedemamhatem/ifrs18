@@ -307,7 +307,7 @@ class TestIFRS18(get_test_case()):
 		try:
 			frappe.set_user(email)
 			mapping.reload()
-			mapping.status, mapping.prepared_by = "Approved", "forged@example.com"
+			mapping.status, mapping.prepared_by = "Approved", "Guest"
 			mapping.save()
 			self.assertEqual((mapping.approved_by, mapping.prepared_by), (email, "Administrator"))
 			frappe.get_doc("IFRS 18 Reclassification", entry.name).submit()
