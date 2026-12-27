@@ -241,6 +241,8 @@ class TestTranslations(unittest.TestCase):
 			found |= set(re.findall(r'__\(\s*"([^"]+)"', path.read_text(encoding="utf-8")))
 		for doc in DOCTYPES.values():
 			found |= {f["label"] for f in doc["fields"] if f.get("label")}
+			found |= {x["description"] for x in [doc, *doc["fields"]] if x.get("description")}
+			found |= {f["options"] for f in doc["fields"] if f["fieldtype"] == "HTML" and f.get("options")}
 			for field in doc["fields"]:
 				if field["fieldtype"] == "Select":
 					found |= {o for o in field["options"].split("\n") if o and o != o.upper()}
@@ -256,7 +258,12 @@ class TestTranslations(unittest.TestCase):
 				if label not in ("Cash Flows",)
 			}
 		workspace = next(iter(load("workspace").values()))
-		found |= {x["label"] for x in workspace["links"] + workspace["shortcuts"]}
+		found |= {x["label"] for x in workspace["links"] + workspace["shortcuts"] + workspace["number_cards"]}
+		found |= {
+			re.sub(r"<[^>]+>", "", block["data"]["text"])
+			for block in json.loads(workspace["content"])
+			if block["type"] == "header"
+		}
 		found |= {card["label"] for card in load("number_card").values()}
 		found |= {"High", "Medium", "Low", "Whole Period", "Yearly", "Half-Yearly", "Quarterly", "Monthly"}
 		from ifrs18.engine import advisor, alerts, checks, intercompany

@@ -354,6 +354,10 @@ class TestIFRS18(get_test_case()):
 	def compliance(self):
 		return {r["code"]: r["level"] for r in run("IFRS 18 Compliance Check", self.args())["data"]}
 
+	def test_accounts_without_mapping_are_not_approved(self):
+		frappe.db.delete("IFRS 18 Account Mapping", {"company": COMPANY})
+		self.assertEqual(self.compliance()["approved"], "Fail")
+
 	def test_compliance_check_follows_the_work(self):
 		before = self.compliance()
 		self.assertEqual((before["activities"], before["notes"]), ("Fail", "Fail"))

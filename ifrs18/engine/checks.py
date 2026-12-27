@@ -125,7 +125,7 @@ DETAILS = {
 	"ok": "No exceptions found.",
 	"no_profile": "The company has no IFRS 18 profile.",
 	"unmapped": "{0} accounts are not mapped.",
-	"unapproved": "{0} accounts use mappings that nobody has approved.",
+	"unapproved": "{0} accounts have no approved mapping.",
 	"no_evidence": "No reasons are recorded for the decision on main business activities.",
 	"unsure": "The guided setup contains answers marked as not sure.",
 	"no_answers": "The guided setup has not been completed.",

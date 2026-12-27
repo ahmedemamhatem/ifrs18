@@ -130,9 +130,7 @@ def compliance_figures(filters):
 		"unmapped_balance": len(
 			{r["account"] for r in records if r["account"] in used and r["line"] in core.UNMAPPED_LINES}
 		),
-		"unapproved": len(
-			[a for a in used if (ledger.mappings.get(a) or {}).get("status") not in (None, "Approved")]
-		),
+		"unapproved": len([a for a in used if (ledger.mappings.get(a) or {}).get("status") != "Approved"]),
 		"profile_exists": profile["exists"],
 		"has_evidence": bool(profile["evidence"]),
 		"answers": profile["answers"],
@@ -207,7 +205,7 @@ def compliance(filters):
 	)
 	return {
 		"columns": [
-			text_column("severity", _("Result"), 170),
+			text_column("severity", _("Result"), 200),
 			text_column("requirement", _("Requirement"), 430),
 			text_column("paragraph", _("Paragraph"), 130),
 			text_column("finding", _("Finding"), 430),
@@ -294,7 +292,7 @@ def movements(filters):
 	dates = [formatdate(p["to_date"]) for p in periods]
 	return {
 		"columns": [
-			text_column("severity", _("Severity"), 90),
+			text_column("severity", _("Severity"), 110),
 			text_column("kind", _("Finding"), 200),
 			{
 				"fieldname": "account",

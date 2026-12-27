@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1
+
+- Compliance Check: "A reviewer approved every classification in use" now fails when accounts have no mapping at
+  all. It wrongly passed before
+- Arabic: field help texts, the workspace heading and its number cards are translated
+- Wider result and severity columns, so that labels are not cut off
+
+Upgrade with `bench migrate`. Existing data does not change.
+
 ## 1.1.0
 
 - Compliance Check report: 21 requirements with a result, the paragraph number and a link to the fix

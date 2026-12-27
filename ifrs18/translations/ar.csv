@@ -560,7 +560,6 @@ Write the note before you submit it,اكتب الإيضاح قبل اعتماد�
 {0} accounts are not mapped.,عدد الحسابات غير المصنفة: {0}.
 {0} accounts are not mapped. The difference is {1}.,عدد الحسابات غير المصنفة: {0}. الفرق {1}.
 {0} accounts have no IAS 1 caption.,عدد الحسابات التي ليس لها بند وفق معيار المحاسبة الدولي 1: {0}.
-{0} accounts use mappings that nobody has approved.,عدد الحسابات التي تستخدم تصنيفات غير معتمدة: {0}.
 {0} answers no longer agree with the profile. Run the guided setup again.,عدد الإجابات التي لم تعد تتفق مع الملف: {0}. أعد الإعداد الموجه.
 {0} borrowing cost accounts have no answer. They are shown in operating.,عدد حسابات تكاليف الاقتراض التي لم تحدد علاقتها بالعملاء: {0}. تعرض ضمن التشغيل.
 {0} drafts are ready to review.,عدد المسودات الجاهزة للمراجعة: {0}.
@@ -576,3 +575,42 @@ Write the note before you submit it,اكتب الإيضاح قبل اعتماد�
 {0} vouchers have more than one possible cause and are shown in operating.,عدد المستندات التي لها أكثر من سبب محتمل وتعرض ضمن التشغيل: {0}.
 Set when the entry was drafted from the Intercompany Matching report,يحدد عند إعداد القيد من تقرير مطابقة معاملات المجموعة
 "Answers given in the guided setup, kept as evidence. Use the Guided Setup button to change them.",إجابات الإعداد الموجه محفوظة كأدلة. استخدم زر الإعداد الموجه لتغييرها.
+A management-defined performance measure and its reconciliation,مقياس أداء تحدده الإدارة وتسويته
+"Annual report, press release, investor presentation",التقرير السنوي أو بيان صحفي أو عرض للمستثمرين
+"Explain a new, changed or discontinued measure and its effect",اشرح أي مقياس جديد أو معدل أو متوقف وأثره
+Lines of the IFRS 18 statements,بنود القوائم وفق المعيار 18
+"Short unique code, for example OP_MARKETING",رمز قصير غير مكرر، مثل OP_MARKETING
+Order on the statement,ترتيب الظهور في القائمة
+Paragraph of IFRS 18 unless another standard is named,فقرة من المعيار 18 ما لم يذكر معيار آخر
+Which main business activity or policy can move this line to operating,النشاط الرئيسي أو السياسة التي قد تنقل هذا البند إلى التشغيلي
+Balanced group worksheet entry. Never changes the ledger.,قيد متوازن في ورقة عمل المجموعة. لا يغير دفتر الأستاذ أبدًا.
+The worksheet entry counts only in periods that contain this date. Repeat it for each reporting period.,يحتسب القيد فقط في الفترات التي تشمل هذا التاريخ. كرره لكل فترة تقرير.
+Amount included in the subtotal that the measure leaves out. Enter an expense as negative.,المبلغ الذي يشمله المجموع الفرعي ويستبعده المقياس. أدخل المصروف بالسالب.
+Zero uses the rate of the company profile,الصفر يعني استخدام النسبة المحددة في ملف الشركة
+"Draft text of one note, written from the figures and policies. A person completes and approves it.",مسودة إيضاح واحد مكتوبة من الأرقام والسياسات. يكملها شخص ويعتمدها.
+Moves an amount between two lines of the same statement. Never changes the ledger.,ينقل مبلغًا بين بندين في القائمة نفسها. لا يغير دفتر الأستاذ أبدًا.
+The entry counts in every period that contains this date,يحتسب القيد في كل فترة تشمل هذا التاريخ
+"As shown on the statement: income positive, expense negative",كما يظهر في القائمة: الدخل موجب والمصروف سالب
+Frozen copy of an issued statement,نسخة مجمدة من قائمة صادرة
+How one account is presented under IFRS 18,طريقة عرض حساب واحد وفق المعيار 18
+A mapping on a group applies to every child without its own mapping,يسري تصنيف الحساب الرئيسي على كل حساب فرعي ليس له تصنيف خاص
+"Caption used before IFRS 18, for the transition reconciliation. Empty uses the default of the line.",المسمى المستخدم قبل المعيار 18، لأغراض تسوية التحول. إذا ترك فارغًا يستخدم المسمى الافتراضي للبند.
+Empty uses the default of the line,إذا ترك فارغًا يستخدم الافتراضي للبند
+Overrides the default for exchange differences on this balance. Use the same choice for similar liabilities.,يحل محل الافتراضي لفروق العملة على هذا الرصيد. استخدم الاختيار نفسه للالتزامات المتشابهة.
+Only for companies that provide financing to customers,للشركات التي تقدم التمويل للعملاء فقط
+Splits operating expenses by function,يوزع المصروفات التشغيلية حسب الوظيفة
+Leave empty to apply to every operating expense of the cost center,اتركه فارغًا ليسري على كل المصروفات التشغيلية لمركز التكلفة
+Includes child cost centers,يشمل مراكز التكلفة الفرعية
+Why this split is reasonable,سبب معقولية هذا التوزيع
+Judgements and accounting policies of one reporting entity,الأحكام المهنية والسياسات المحاسبية لمنشأة واحدة
+First day of the first annual period presented under IFRS 18,أول يوم من أول فترة سنوية تعرض وفق المعيار 18
+Judge this for the reporting entity as a whole. A group uses the profile of its parent company.,قيّم ذلك للمنشأة ككل. تستخدم المجموعة ملف الشركة الأم.
+"Evidence for the judgement, for auditors",أدلة الحكم المهني، للمراجعين
+Choosing Operating removes the subtotal before financing and income taxes,اختيار «تشغيلي» يلغي المجموع الفرعي قبل التمويل وضرائب الدخل
+Default for the tax effect of performance measure adjustments,النسبة الافتراضية للأثر الضريبي لتعديلات مقاييس الأداء
+Only used when the company has a specified main business activity. Automatic follows the statement of profit or loss.,يستخدم فقط إذا كان للشركة نشاط رئيسي محدد. الخيار التلقائي يتبع قائمة الربح أو الخسارة.
+IFRS 18 Presentation and Disclosure,العرض والإفصاح - المعيار 18
+IFRS 18 Mapping Coverage,نسبة تغطية التصنيف - المعيار 18
+IFRS 18 Accounts to Review,حسابات للمراجعة - المعيار 18
+IFRS 18 Operating Profit,الربح التشغيلي - المعيار 18
+{0} accounts have no approved mapping.,عدد الحسابات التي ليس لها تصنيف معتمد: {0}.

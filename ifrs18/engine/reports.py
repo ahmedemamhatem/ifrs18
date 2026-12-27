@@ -875,7 +875,7 @@ def readiness(filters):
 	data.sort(key=lambda d: (order[d["level"]], -abs(flt(d["amount"]))))
 	counts = {level: sum(d["level"] == level for d in data) for level in order}
 	columns = [
-		{"fieldname": "severity", "label": _("Severity"), "fieldtype": "Data", "width": 90},
+		{"fieldname": "severity", "label": _("Severity"), "fieldtype": "Data", "width": 110},
 		{"fieldname": "issue", "label": _("Issue"), "fieldtype": "Data", "width": 360},
 		{"fieldname": "reference_doctype", "label": _("Type"), "fieldtype": "Data", "width": 130},
 		{
