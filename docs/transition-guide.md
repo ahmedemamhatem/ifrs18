@@ -68,4 +68,4 @@ if you present both. Performance measure disclosures also apply to interim repor
 - The one-time option in paragraphs C6 and C7 to change how certain investments in associates and joint ventures are measured. It is
   an accounting change that must be posted in the ledger.
 - Restating the statement of financial position beyond line item presentation.
-- The narrative disclosures, such as the explanation of early application.
+- The final wording of the disclosures. **IFRS 18 Note** drafts the transition note from your figures; you complete and approve it.
