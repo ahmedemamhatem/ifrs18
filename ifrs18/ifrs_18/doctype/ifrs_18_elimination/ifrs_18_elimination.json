@@ -16,6 +16,7 @@
   "nci_profit",
   "section_2",
   "items",
+  "section_3",
   "total_debit",
   "column_3",
   "total_credit",
@@ -87,6 +88,10 @@
    "reqd": 1
   },
   {
+   "fieldname": "section_3",
+   "fieldtype": "Section Break"
+  },
+  {
    "fieldname": "total_debit",
    "fieldtype": "Currency",
    "label": "Total Debit",
@@ -129,7 +134,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-27 23:30:00.000000",
+ "modified": "2026-12-27 23:59:00.000000",
  "modified_by": "Administrator",
  "module": "IFRS 18",
  "name": "IFRS 18 Elimination",

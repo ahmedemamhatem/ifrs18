@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3
+
+- Elimination form: the items table uses the full width
+- Elimination form: a new entry no longer starts with a default company that is not a group
+- Arabic: the posting date has the same name in messages, the guide and the form
+
+Upgrade with `bench migrate`. Existing data does not change.
+
 ## 1.1.2
 
 Fixes

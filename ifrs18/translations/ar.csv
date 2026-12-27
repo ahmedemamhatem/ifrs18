@@ -621,7 +621,7 @@ You prepared this. The company profile requires another person to approve it.,أ
 {0} entries with balance sheet lines have no period start and may count more than once. Amend them.,مستندات فيها بنود من قائمة المركز المالي وليس لها بداية فترة، وقد تحسب أكثر من مرة. عدلها. العدد: {0}.
 {0} settings changed after the last review. Have the basis of presentation note approved again.,إعدادات تغيرت بعد آخر مراجعة، وعددها: {0}. اطلب اعتماد إيضاح أساس العرض من جديد.
 Only a System Manager can remove the rule that another person approves,لا يمكن إلغاء شرط اعتماد شخص آخر إلا بواسطة مدير النظام
-Period Start must be on or before Posting Date,يجب ألا تكون بداية الفترة بعد تاريخ المستند
+Period Start must be on or before Posting Date,يجب ألا تكون بداية الفترة بعد تاريخ الترحيل
 "Enter Period Start. Balance sheet amounts are cumulative, so the entry must belong to one reporting period.",أدخل بداية الفترة. مبالغ قائمة المركز المالي تراكمية، لذلك يجب أن يخص المستند فترة تقرير واحدة.
 Period Start,بداية الفترة
 Needed for balance sheet lines. The entry then counts only in statements for exactly this period.,مطلوبة لبنود قائمة المركز المالي. عندها يحسب المستند فقط في القوائم التي تغطي هذه الفترة بالضبط.
