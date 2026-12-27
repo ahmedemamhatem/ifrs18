@@ -31,10 +31,10 @@ ERPNext's own report, and check permissions, approval, snapshots, export and con
 ## Continuous integration
 
 `ci.yml` runs on ERPNext 15 and 16. It installs the app, builds assets, runs all tests, migrates twice, then uninstalls
-and checks that no DocType or role is left. `linters.yml` runs Ruff, a JavaScript syntax check and Semgrep with Frappe's rules.
+and checks that no DocType or role is left, and that a dry run deletes nothing. `linters.yml` runs Ruff, a JavaScript syntax check and Semgrep with Frappe's rules.
 
 ## Before a release
 
-1. Both workflows pass.
+1. Both workflows pass, and the PDF files are rebuilt with `docs/build_pdf.py` if a document changed.
 2. On a copy of a real site, compare profit with ERPNext and total assets with its Balance Sheet.
 3. Open each report on both versions, in English and Arabic. Print one statement and export the pack.

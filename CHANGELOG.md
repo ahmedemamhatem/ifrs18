@@ -12,4 +12,5 @@ First release, for ERPNext 15 and 16.
 - Account mappings with suggestions in English and Arabic, and reviewer approval
 - Company profile for main business activities and policy choices
 - Function rules, reclassifications and statement snapshots
+- Manual in PDF (English) and user guide in PDF (Arabic)
 - Excel export of the statement pack

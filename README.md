@@ -131,6 +131,8 @@ These are not included:
 
 ## Documentation
 
+**PDF:** [Complete manual](docs/pdf/ifrs18-manual-en.pdf) (English) · [دليل المستخدم](docs/pdf/ifrs18-user-guide-ar.pdf) (Arabic)
+
 | Guide | For |
 |---|---|
 | [Setup guide](docs/setup-guide.md) | Accountants who configure the app |

@@ -90,7 +90,7 @@ the line of the related balance.
 | `after_install`, `after_migrate` | Creates missing lines and refreshes technical fields. Keeps user labels and order |
 | `Company.on_trash` | Deletes the setup of a deleted company. Submitted documents still block deletion |
 | `weekly_long` | Checks up to 20 snapshots |
-| `after_uninstall` | Removes the roles and the desktop icon |
+| `after_uninstall` | Removes the roles and the desktop icon. Does nothing on a dry run |
 
 ## Extend
 
