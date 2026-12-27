@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "IFRS18-MPM-.#####",
+ "creation": "2026-12-27 12:00:00.000000",
+ "description": "A management-defined performance measure and its reconciliation",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "measure_name",
+  "company",
+  "disabled",
+  "column_1",
+  "comparable_subtotal",
+  "public_communication",
+  "section_2",
+  "description",
+  "usefulness",
+  "column_3",
+  "calculation",
+  "tax_effect_method",
+  "changes",
+  "section_4",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "measure_name",
+   "fieldtype": "Data",
+   "label": "Measure Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comparable_subtotal",
+   "fieldtype": "Select",
+   "label": "Most Comparable Subtotal",
+   "options": "OPERATING_PROFIT\nGROSS_PROFIT\nOPDAI\nPBFIT\nPBT\nPROFIT_CONTINUING\nPROFIT",
+   "default": "OPERATING_PROFIT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "public_communication",
+   "fieldtype": "Small Text",
+   "label": "Where It Is Published",
+   "reqd": 1,
+   "description": "Annual report, press release, investor presentation"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Disclosure"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Aspect of Performance Communicated",
+   "reqd": 1
+  },
+  {
+   "fieldname": "usefulness",
+   "fieldtype": "Small Text",
+   "label": "Why It Is Useful",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "calculation",
+   "fieldtype": "Small Text",
+   "label": "How It Is Calculated",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tax_effect_method",
+   "fieldtype": "Small Text",
+   "label": "How Tax Effects Are Determined",
+   "reqd": 1
+  },
+  {
+   "fieldname": "changes",
+   "fieldtype": "Small Text",
+   "label": "Changes From the Previous Period",
+   "description": "Explain a new, changed or discontinued measure and its effect"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Reconciling Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "IFRS 18 Performance Measure Item",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IFRS 18",
+ "name": "IFRS 18 Performance Measure",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Reviewer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "measure_name",
+ "track_changes": 1
+}

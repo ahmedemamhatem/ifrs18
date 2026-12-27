@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "creation": "2026-12-27 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "basis",
+  "account",
+  "line_item",
+  "amount",
+  "posting_date",
+  "column_1",
+  "tax_method",
+  "tax_rate",
+  "tax_amount",
+  "nci_percentage"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Reconciling Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Select",
+   "label": "Basis",
+   "options": "Account\nLine Item\nFixed Amount",
+   "default": "Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Account",
+   "in_list_view": 1,
+   "depends_on": "eval:doc.basis=='Account'",
+   "mandatory_depends_on": "eval:doc.basis=='Account'"
+  },
+  {
+   "fieldname": "line_item",
+   "fieldtype": "Link",
+   "label": "Line Item",
+   "options": "IFRS 18 Line Item",
+   "depends_on": "eval:doc.basis=='Line Item'",
+   "mandatory_depends_on": "eval:doc.basis=='Line Item'"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "options": "Company:company:default_currency",
+   "in_list_view": 1,
+   "depends_on": "eval:doc.basis=='Fixed Amount'",
+   "description": "Amount included in the subtotal that the measure leaves out. Enter an expense as negative."
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "depends_on": "eval:doc.basis=='Fixed Amount'",
+   "mandatory_depends_on": "eval:doc.basis=='Fixed Amount'"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_method",
+   "fieldtype": "Select",
+   "label": "Tax Method",
+   "options": "Statutory Rate\nManual\nNo Tax Effect",
+   "default": "Statutory Rate",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate",
+   "depends_on": "eval:doc.tax_method=='Statutory Rate'",
+   "description": "Zero uses the rate of the company profile"
+  },
+  {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "Tax Effect",
+   "options": "Company:company:default_currency",
+   "depends_on": "eval:doc.tax_method=='Manual'"
+  },
+  {
+   "fieldname": "nci_percentage",
+   "fieldtype": "Percent",
+   "label": "Non-controlling Interest %"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IFRS 18",
+ "name": "IFRS 18 Performance Measure Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

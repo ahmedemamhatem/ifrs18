@@ -1,0 +1,45 @@
+{%
+	const columns = report.get_columns_for_print().filter((column) => !column.hidden);
+	if (columns.length > 9) {
+		frappe.throw(__("Too many columns to print. Choose fewer periods or export to Excel."));
+	}
+%}
+<style>
+	.ifrs18-print td, .ifrs18-print th { padding: 4px 6px !important; font-size: 9pt; }
+	.ifrs18-print .ifrs18-bold td { font-weight: bold; }
+	.ifrs18-print .ifrs18-subtotal td { border-top: 1px solid #333 !important; }
+	.ifrs18-print .ifrs18-amount { text-align: end; direction: ltr; white-space: nowrap; }
+</style>
+<h3 class="text-center">{%= filters.company %}</h3>
+<h4 class="text-center">{%= __(report.report_name) %}</h4>
+<p class="text-center">
+	{%= frappe.datetime.str_to_user(filters.from_date) %} - {%= frappe.datetime.str_to_user(filters.to_date) %}
+	({%= erpnext.get_currency(filters.company) %})
+</p>
+<table class="table table-condensed ifrs18-print">
+	<thead>
+		<tr>
+			{% for (let i = 0; i < columns.length; i++) { %}
+				<th class="{%= i ? 'ifrs18-amount' : '' %}">{%= columns[i].label %}</th>
+			{% } %}
+		</tr>
+	</thead>
+	<tbody>
+		{% for (let j = 0; j < data.length; j++) { %}
+			{% const row = data[j]; %}
+			<tr class="{%= row.bold ? 'ifrs18-bold' : '' %} {%= row.row_type === 'subtotal' ? 'ifrs18-subtotal' : '' %}">
+				{% for (let i = 0; i < columns.length; i++) { %}
+					{% const value = row[columns[i].fieldname]; %}
+					{% if (i === 0) { %}
+						<td style="padding-inline-start: {%= 6 + cint(row.indent) * 14 %}px !important">{%= value || "" %}</td>
+					{% } else if (columns[i].fieldtype === "Currency") { %}
+						<td class="ifrs18-amount">{%= is_null(value) ? "" : format_number(value, null, 2) %}</td>
+					{% } else { %}
+						<td>{%= value || "" %}</td>
+					{% } %}
+				{% } %}
+			</tr>
+		{% } %}
+	</tbody>
+</table>
+<p class="text-muted">{%= __("Printed on {0}", [frappe.datetime.str_to_user(frappe.datetime.get_datetime_as_string())]) %}</p>

@@ -1,0 +1,376 @@
+Account,الحساب
+Account Name,اسم الحساب
+Account is not mapped,الحساب غير مصنف
+Account type {0} does not fit a {1} account,نوع الحساب {0} لا يناسب حساب {1}
+Account {0} does not belong to company {1},الحساب {0} لا يتبع الشركة {1}
+Activity Evidence,أدلة النشاط
+Activity Rule,قاعدة النشاط
+Adjustments,التعديلات
+Adjustments for,تعديلات لـ
+Administrative,إدارية
+Administrative expenses,مصروفات إدارية
+Allocation,التوزيع
+Allocations,التوزيعات
+Amended From,معدل من
+Amortisation,الإطفاء
+Amount,المبلغ
+Amounts come from expense accounts. Costs capitalised into inventory or assets are not included and must be described in the note.,المبالغ مأخوذة من حسابات المصروفات. التكاليف المرسملة ضمن المخزون أو الأصول غير مدرجة ويجب وصفها في الإيضاح.
+Approve,اعتماد
+Approve at most 500 mappings at a time,يمكن اعتماد 500 تصنيف كحد أقصى في المرة الواحدة
+Approve {0} mappings?,هل تريد اعتماد {0} تصنيف؟
+Approved,معتمد
+Approved By,اعتمد بواسطة
+Approved On,تاريخ الاعتماد
+Approved mappings are never changed.,لا يتم تغيير التصنيفات المعتمدة أبدًا.
+Arabic Label,الاسم بالعربية
+Aspect of Performance Communicated,جانب الأداء الذي يعبر عنه المقياس
+Aspect of performance,جانب الأداء
+Attributable to,العائد إلى
+Automatic,تلقائي
+Balance or Amount,الرصيد أو المبلغ
+Basis,الأساس
+Basis of Allocation,أساس التوزيع
+Borrowings,القروض
+By Function,حسب الوظيفة
+By Nature,حسب الطبيعة
+Calculation,طريقة الحساب
+Cannot Distinguish,لا يمكن التمييز
+Cash,النقد
+Cash Flow,التدفق النقدي
+Cash Flow Adjustment,تعديل التدفق النقدي
+Cash Flow Classification,تصنيف التدفقات النقدية
+Cash Flow Line,بند التدفقات النقدية
+Cash Flows,التدفقات النقدية
+Cash account has a credit balance,حساب النقد رصيده دائن
+Cash and cash equivalents at the beginning of the period,النقد وما في حكمه في بداية الفترة
+Cash and cash equivalents at the end of the period,النقد وما في حكمه في نهاية الفترة
+Cash flows from financing activities,التدفقات النقدية من الأنشطة التمويلية
+Cash flows from investing activities,التدفقات النقدية من الأنشطة الاستثمارية
+Cash flows from operating activities,التدفقات النقدية من الأنشطة التشغيلية
+Cash relates to providing financing to customers,النقد مرتبط بتقديم التمويل للعملاء
+Category,الفئة
+Category of Exchange Differences,فئة فروق العملة
+Category {0} does not belong to {1},الفئة {0} لا تتبع {1}
+Changes,التغييرات
+Changes From the Previous Period,التغييرات عن الفترة السابقة
+Changes in working capital,التغيرات في رأس المال العامل
+Check whether this is an overdraft that belongs in borrowings,تحقق مما إذا كان سحبًا على المكشوف يجب عرضه ضمن القروض
+"Choose a ledger account, not a group",اختر حسابًا فرعيًا وليس مجموعة
+Classification,التصنيف
+Closing balance,الرصيد الختامي
+Code,الرمز
+Columns,الأعمدة
+Company,الشركة
+Comparative Years,سنوات المقارنة
+Comparatives,المقارنات
+Compare With Ledger,مقارنة مع دفتر الأستاذ
+Compare the IAS 1 columns with your issued financial statements before you publish this reconciliation.,قارن أعمدة معيار المحاسبة الدولي 1 بقوائمك المالية المصدرة قبل نشر هذه التسوية.
+Confidence,درجة الثقة
+Content,المحتوى
+Content Hash,بصمة المحتوى
+Correct the account type in the chart of accounts,صحح نوع الحساب في دليل الحسابات
+Cost Center,مركز التكلفة
+Cost of Sales,تكلفة المبيعات
+Cost of sales,تكلفة المبيعات
+Create or suggest a mapping,أنشئ تصنيفًا أو اقترحه
+Credit,دائن
+Current Assets,الأصول المتداولة
+Current Liabilities,الالتزامات المتداولة
+Debit,مدين
+Default Currency,العملة الافتراضية
+Depreciation,الإهلاك
+Description,الوصف
+Disabled,معطل
+Disclosure,الإفصاح
+Discontinued Operations,العمليات المتوقفة
+Discontinued operations,العمليات المتوقفة
+Dividends Received,توزيعات الأرباح المستلمة
+Draft,مسودة
+Each percentage must be greater than zero,يجب أن تكون كل نسبة أكبر من صفر
+Early Application,تطبيق مبكر
+Eliminations,الاستبعادات
+Employee Benefits,منافع الموظفين
+"Enter an account, a cost center, or both",أدخل حسابًا أو مركز تكلفة أو كليهما
+Equity,حقوق الملكية
+Evidence,الأدلة
+Exchange Effect,أثر سعر الصرف
+Expense Presentation,عرض المصروفات
+Expense has no nature,المصروف بدون طبيعة محددة
+Explanation,التوضيح
+Export Full Pack,تصدير الحزمة الكاملة
+Finance Book,دفتر المالية
+Finance costs,تكاليف التمويل
+Finance income,دخل التمويل
+Financial Assets,الأصول المالية
+Financial Position,المركز المالي
+Financing,تمويلي
+Find the change and decide whether to restate,حدد التغيير وقرر ما إذا كان يلزم تعديل القوائم
+First Application Date,تاريخ التطبيق الأول
+Fixed Amount,مبلغ ثابت
+Foreign Exchange Differences,فروق العملة الأجنبية
+Foreign Exchange Line,بند فروق العملة
+From Date,من تاريخ
+From Date must be on or before To Date,يجب أن يكون تاريخ البداية قبل تاريخ النهاية أو مساويًا له
+From Line,من البند
+Function,الوظيفة
+Gross profit,مجمل الربح
+Group,المجموعة
+Group {0},المجموعة {0}
+How It Is Calculated,كيف يتم حسابه
+How Tax Effects Are Determined,كيف يتم تحديد الأثر الضريبي
+IAS 1 Caption,البند وفق معيار المحاسبة الدولي 1
+IFRS 18 Account Mapping,تصنيف الحسابات - المعيار 18
+IFRS 18 Company Profile,ملف الشركة - المعيار 18
+IFRS 18 Consolidated Financial Position,المركز المالي الموحد - المعيار 18
+IFRS 18 Consolidated Profit or Loss,الربح أو الخسارة الموحدة - المعيار 18
+IFRS 18 Elimination,استبعاد - المعيار 18
+IFRS 18 Elimination Item,بند استبعاد - المعيار 18
+IFRS 18 Function Allocation,توزيع الوظائف - المعيار 18
+IFRS 18 Function Rule,قاعدة الوظيفة - المعيار 18
+IFRS 18 Line Item,بند القوائم - المعيار 18
+IFRS 18 Operating Expenses by Nature,المصروفات التشغيلية حسب الطبيعة - المعيار 18
+IFRS 18 Performance Measure,مقياس أداء - المعيار 18
+IFRS 18 Performance Measure Item,بند مقياس أداء - المعيار 18
+IFRS 18 Performance Measure Reconciliation,تسوية مقاييس الأداء - المعيار 18
+IFRS 18 Readiness and Exceptions,الجاهزية والاستثناءات - المعيار 18
+IFRS 18 Reclassification,إعادة تصنيف - المعيار 18
+IFRS 18 Reclassification Item,بند إعادة تصنيف - المعيار 18
+IFRS 18 Statement Snapshot,نسخة مجمدة من القوائم - المعيار 18
+IFRS 18 Statement of Cash Flows,قائمة التدفقات النقدية - المعيار 18
+IFRS 18 Statement of Changes in Equity,قائمة التغيرات في حقوق الملكية - المعيار 18
+IFRS 18 Statement of Comprehensive Income,قائمة الدخل الشامل - المعيار 18
+IFRS 18 Statement of Financial Position,قائمة المركز المالي - المعيار 18
+IFRS 18 Statement of Profit or Loss,قائمة الربح أو الخسارة - المعيار 18
+IFRS 18 Transition Reconciliation,تسوية التحول إلى المعيار 18
+IFRS 18 lines are missing. Run bench migrate.,بنود المعيار 18 غير موجودة. شغّل bench migrate.
+Impairment of Non-financial Assets,انخفاض قيمة الأصول غير المالية
+Include Default Book Entries,تضمين قيود الدفتر الافتراضي
+Income Taxes,ضرائب الدخل
+Income and expense accounts,حسابات الإيرادات والمصروفات
+Income tax and zakat,ضريبة الدخل والزكاة
+Interest Paid,الفوائد المدفوعة
+Interest Received,الفوائد المستلمة
+Inventory Write-downs,تخفيض قيمة المخزون
+Investing,استثماري
+Investment Property,العقارات الاستثمارية
+Invests in financial assets as a main business activity,يستثمر في الأصول المالية كنشاط رئيسي
+Invests in property as a main business activity,يستثمر في العقارات كنشاط رئيسي
+Is Cash,نقد
+Is Foreign Exchange,فروق عملة
+Is Group,مجموعة
+Is Standard,قياسي
+Issue,الملاحظة
+Items,البنود
+Label,الاسم
+Last Checked,آخر فحص
+Ledger Changed,تغير دفتر الأستاذ
+Line,البند
+Line Group,مجموعة البند
+Line Item,البند
+Lines Outside Operating,بنود خارج الفئة التشغيلية
+Manual,يدوي
+Mapping is waiting for approval,التصنيف بانتظار الاعتماد
+Matches Ledger,مطابق لدفتر الأستاذ
+May Be Reclassified to Profit or Loss,قد يعاد تصنيفه إلى الربح أو الخسارة
+Measure,المقياس
+Measure Name,اسم المقياس
+Mixed,مختلط
+Most Comparable Subtotal,المجموع الفرعي الأقرب للمقارنة
+Movement,الحركة
+NCI Effect,أثر الحصص غير المسيطرة
+Nature,الطبيعة
+Net cash from financing activities,صافي النقد من الأنشطة التمويلية
+Net cash from investing activities,صافي النقد من الأنشطة الاستثمارية
+Net cash from operating activities,صافي النقد من الأنشطة التشغيلية
+Net increase or decrease in cash and cash equivalents,صافي الزيادة أو النقص في النقد وما في حكمه
+No,لا
+No Tax Effect,بدون أثر ضريبي
+No performance measures have been set up for this company.,لم يتم إعداد مقاييس أداء لهذه الشركة.
+"No submitted eliminations exist for this period. Without them this is a combination, not a consolidation.",لا توجد استبعادات معتمدة لهذه الفترة. بدونها يكون هذا تجميعًا وليس توحيدًا.
+Non-controlling Interest %,نسبة الحصص غير المسيطرة %
+Non-controlling interests,الحصص غير المسيطرة
+Non-current Assets,الأصول غير المتداولة
+Non-current Liabilities,الالتزامات غير المتداولة
+Not Reclassified to Profit or Loss,لا يعاد تصنيفه إلى الربح أو الخسارة
+Notes,ملاحظات
+Only an IFRS 18 Reviewer can approve account mappings,لا يمكن اعتماد تصنيف الحسابات إلا لمستخدم لديه دور IFRS 18 Reviewer
+Only equity accounts can have an other comprehensive income line,بند الدخل الشامل الآخر متاح لحسابات حقوق الملكية فقط
+Opening balance,الرصيد الافتتاحي
+Operating,تشغيلي
+Operating (Undue Cost or Effort),تشغيلي (تكلفة أو جهد مفرط)
+Operating Expense,مصروف تشغيلي
+Operating Line,البند التشغيلي
+Operating profit and income and expenses from investments,الربح التشغيلي وإيرادات ومصروفات الاستثمارات
+"Operating profit before depreciation, amortisation and impairments",الربح التشغيلي قبل الإهلاك والإطفاء وانخفاض القيمة
+Operating profit or loss,الربح أو الخسارة التشغيلية
+Other,أخرى
+Other Comprehensive Income,الدخل الشامل الآخر
+Other Comprehensive Income Line,بند الدخل الشامل الآخر
+Other Operating,تشغيلية أخرى
+Other comprehensive income,الدخل الشامل الآخر
+Other expenses,مصروفات أخرى
+Other income,إيرادات أخرى
+Outside Operating,خارج الفئة التشغيلية
+Owners of the parent,ملاك الشركة الأم
+Parent Company,الشركة الأم
+Percentage,النسبة
+Percentages must add up to 100. They add up to {0}.,يجب أن يكون مجموع النسب 100. المجموع الحالي {0}.
+Policy for borrowings and cash not related to customer financing,سياسة القروض والنقد غير المرتبط بتمويل العملاء
+Posting Date,تاريخ الترحيل
+Presentation,العرض
+Printed on {0},طبع في {0}
+Profit Attributable to Non-controlling Interests,الربح العائد إلى الحصص غير المسيطرة
+Profit differs from the ledger,الربح يختلف عن دفتر الأستاذ
+Profit or Loss,الربح أو الخسارة
+Profit or loss,الربح أو الخسارة
+Profit or loss before financing and income taxes,الربح أو الخسارة قبل التمويل وضرائب الدخل
+Profit or loss before income taxes,الربح أو الخسارة قبل ضرائب الدخل
+Profit or loss from continuing operations,الربح أو الخسارة من العمليات المستمرة
+Provides financing to customers as a main business activity,يقدم التمويل للعملاء كنشاط رئيسي
+Raw Materials and Consumables,المواد الخام والمستهلكات
+Reason,السبب
+Reclassifications are left out because a dimension filter is active.,لم تدرج إعادات التصنيف لأن أحد فلاتر الأبعاد مفعل.
+Reconciling Item,بند التسوية
+Reconciling Items,بنود التسوية
+Record main business activities and policies,سجل الأنشطة الرئيسية والسياسات
+Record the evidence for the main business activity. Auditors will ask for it.,سجل أدلة النشاط الرئيسي. سيطلبها المراجعون.
+Reference,المرجع
+Relates to Customer Financing,مرتبط بتمويل العملاء
+Remarks,ملاحظات
+Replace Existing Suggestions,استبدال الاقتراحات الحالية
+Report,التقرير
+Report this as a defect,أبلغ عن هذا كخلل
+Research and Development,البحث والتطوير
+Revenue,الإيرادات
+Review and approve,راجع واعتمد
+Root Type,نوع الجذر
+Row {0}: Non-controlling Interest % must be between 0 and 100,الصف {0}: يجب أن تكون نسبة الحصص غير المسيطرة بين 0 و100
+Row {0}: both lines must belong to the same statement,الصف {0}: يجب أن يتبع البندان نفس القائمة
+Row {0}: choose a profit or loss line,الصف {0}: اختر بندًا من الربح أو الخسارة
+Row {0}: choose a profit or loss or financial position line,الصف {0}: اختر بندًا من الربح أو الخسارة أو المركز المالي
+Row {0}: choose an account of {1},الصف {0}: اختر حسابًا يتبع {1}
+Row {0}: choose an income or expense ledger account,الصف {0}: اختر حساب إيراد أو مصروف فرعي
+Row {0}: choose two different lines,الصف {0}: اختر بندين مختلفين
+Row {0}: enter an amount,الصف {0}: أدخل المبلغ
+Row {0}: enter an amount and a date,الصف {0}: أدخل المبلغ والتاريخ
+Row {0}: enter either a debit or a credit,الصف {0}: أدخل مدينًا أو دائنًا
+Row {0}: the unclosed result is calculated automatically,الصف {0}: النتيجة غير المقفلة تحسب تلقائيًا
+Row {0}: use the account mapping for other comprehensive income,الصف {0}: استخدم تصنيف الحسابات للدخل الشامل الآخر
+Rule {0} already covers this account and cost center,القاعدة {0} تغطي هذا الحساب ومركز التكلفة
+Select From Date and To Date,حدد تاريخ البداية وتاريخ النهاية
+Select a company,حدد الشركة
+Selling and Distribution,البيع والتوزيع
+Selling and distribution expenses,مصروفات البيع والتوزيع
+Sequence,الترتيب
+Set the nature for the note on expenses by nature,حدد الطبيعة لإيضاح المصروفات حسب الطبيعة
+Severity,الأهمية
+Share of associates and joint ventures,الحصة من الشركات الزميلة والمشاريع المشتركة
+Show Accounts,إظهار الحسابات
+Show Gross Profit,إظهار مجمل الربح
+Show Profit Before Depreciation,إظهار الربح قبل الإهلاك
+Show Zero Values,إظهار القيم الصفرية
+Shown in operating. Reclassify it if it is material.,معروض ضمن التشغيلي. أعد تصنيفه إذا كان ذا أهمية نسبية.
+Specified Main Business Activities,الأنشطة الرئيسية المحددة
+Standard lines cannot be deleted,لا يمكن حذف البنود القياسية
+Statement,القائمة
+Status,الحالة
+Statutory Rate,المعدل النظامي
+Statutory Tax Rate,معدل الضريبة النظامي
+Statutory Tax Rate must be between 0 and 100,يجب أن يكون معدل الضريبة النظامي بين 0 و100
+Submit the snapshot first,اعتمد النسخة المجمدة أولًا
+Suggest,اقتراح
+Suggest Mappings,اقتراح التصنيفات
+Suggested,مقترح
+Tax Effect,الأثر الضريبي
+Tax Method,طريقة الضريبة
+Tax Rate,معدل الضريبة
+Tax effects,الآثار الضريبية
+The cause of an exchange difference is unclear,سبب فرق العملة غير واضح
+The company has no IFRS 18 profile,لا يوجد ملف للشركة وفق المعيار 18
+The ledger changed after a statement was issued,تغير دفتر الأستاذ بعد إصدار القائمة
+The statement does not balance. User permissions or a finance book filter may hide part of the ledger.,القائمة غير متوازنة. قد تخفي صلاحيات المستخدم أو فلتر دفتر المالية جزءًا من القيود.
+The statement is stored when you submit.,يتم حفظ القائمة عند الاعتماد.
+These companies use another currency and cannot be consolidated here: {0},هذه الشركات تستخدم عملة أخرى ولا يمكن توحيدها هنا: {0}
+This selection needs {0} columns. The limit is {1}.,هذا الاختيار يحتاج {0} عمودًا. الحد الأقصى {1}.
+Title,العنوان
+To Date,إلى تاريخ
+To Line,إلى البند
+"To use a different finance book, uncheck 'Include Default Book Entries'",لاستخدام دفتر مالية مختلف، ألغ تحديد 'تضمين قيود الدفتر الافتراضي'
+Too many columns to print. Choose fewer periods or export to Excel.,عدد الأعمدة كبير للطباعة. اختر فترات أقل أو صدّر إلى Excel.
+Total,الإجمالي
+Total Credit,إجمالي الدائن
+Total Debit,إجمالي المدين
+Total Equity,إجمالي حقوق الملكية
+Total Operating,إجمالي التشغيلي
+Total assets,إجمالي الأصول
+Total comprehensive income,إجمالي الدخل الشامل
+Total debit must equal total credit,يجب أن يتساوى إجمالي المدين مع إجمالي الدائن
+Total equity and liabilities,إجمالي حقوق الملكية والالتزامات
+Total liabilities,إجمالي الالتزامات
+Trace to Source,تتبع المصدر
+Transactions with owners and other changes,المعاملات مع الملاك والتغيرات الأخرى
+Type,النوع
+Unmapped,غير مصنف
+Use Unapproved Mappings,استخدام التصنيفات غير المعتمدة
+Use a more informative label or disclose what it contains,استخدم اسمًا أوضح أو أفصح عن المحتويات
+What to Do,الإجراء المطلوب
+Where It Is Published,أين يتم نشره
+Where each IAS 1 line went,أين ذهب كل بند من معيار المحاسبة الدولي 1
+Where each IFRS 18 line came from,من أين جاء كل بند من المعيار 18
+Why It Is Useful,لماذا هو مفيد
+Why it is useful,لماذا هو مفيد
+Working Capital,رأس المال العامل
+Yes,نعم
+You are not allowed to export ledger data,غير مسموح لك بتصدير بيانات دفتر الأستاذ
+You do not have access to {0},ليس لديك صلاحية الوصول إلى {0}
+Zakat,الزكاة
+Zakat Treatment,معالجة الزكاة
+{0} accounts are not mapped. See IFRS 18 Readiness and Exceptions.,عدد {0} من الحسابات غير مصنف. راجع تقرير الجاهزية والاستثناءات.
+{0} accounts have no approved mapping. Approve them before freezing a statement.,عدد {0} من الحسابات بدون تصنيف معتمد. اعتمدها قبل تجميد القائمة.
+{0} approved,تم اعتماد {0}
+"{0} created, {1} updated. Review and approve them.",تم إنشاء {0} وتحديث {1}. راجعها واعتمدها.
+{0} is a {1} account but is presented under {2},{0} حساب {1} لكنه معروض ضمن {2}
+{0} is more than 10% of operating expenses,{0} يتجاوز 10% من المصروفات التشغيلية
+{0} is not a group company,{0} ليست شركة مجموعة
+{0} must be a cash flow line,يجب أن يكون {0} بندًا من التدفقات النقدية
+{0} of a standard line cannot be changed. Create your own line instead.,لا يمكن تغيير {0} لبند قياسي. أنشئ بندًا خاصًا بك.
+{0} {1} does not belong to {2},{0} {1} لا يتبع {2}
+"{0}: line {1} belongs to {2}, but {3} is required",{0}: البند {1} يتبع {2} بينما المطلوب {3}
+"{0}: no IFRS 18 Company Profile, so default policies are used.",{0}: لا يوجد ملف للشركة، لذلك تستخدم السياسات الافتراضية.
+{0}: these items are not part of the starting subtotal and were not adjusted: {1},{0}: هذه البنود ليست جزءًا من المجموع الفرعي ولم يتم تعديلها: {1}
+{0}: {1} accounts use mappings that nobody has approved.,{0}: عدد {1} من الحسابات يستخدم تصنيفات غير معتمدة.
+{0}: {1} vouchers with exchange differences have more than one possible cause and are shown in operating.,{0}: عدد {1} من السندات بفروق عملة لها أكثر من سبب محتمل ومعروضة ضمن التشغيلي.
+Setup,الإعداد
+Period End,نهاية الفترة
+Primary Statements,القوائم الأساسية
+Notes and Transition,الإيضاحات والتحول
+Company Profile,ملف الشركة
+Account Mapping,تصنيف الحسابات
+Function Rule,قاعدة الوظيفة
+Readiness and Exceptions,الجاهزية والاستثناءات
+Reclassification,إعادة تصنيف
+Performance Measure,مقياس أداء
+Statement Snapshot,نسخة مجمدة من القوائم
+Statement of Profit or Loss,قائمة الربح أو الخسارة
+Statement of Comprehensive Income,قائمة الدخل الشامل
+Statement of Financial Position,قائمة المركز المالي
+Statement of Cash Flows,قائمة التدفقات النقدية
+Statement of Changes in Equity,قائمة التغيرات في حقوق الملكية
+Operating Expenses by Nature,المصروفات التشغيلية حسب الطبيعة
+Performance Measure Reconciliation,تسوية مقاييس الأداء
+Transition Reconciliation,تسوية التحول
+Elimination,استبعاد
+Consolidated Profit or Loss,الربح أو الخسارة الموحدة
+Consolidated Financial Position,المركز المالي الموحد
+Mapping Coverage,نسبة تغطية التصنيف
+Accounts to Review,حسابات للمراجعة
+Operating Profit,الربح التشغيلي
+High,عالية
+Medium,متوسطة
+Low,منخفضة
+Whole Period,الفترة كاملة
+Yearly,سنوي
+Half-Yearly,نصف سنوي
+Quarterly,ربع سنوي
+Monthly,شهري
+Management-defined performance measures show management's view of one aspect of the financial performance of the entity as a whole. They are not necessarily comparable with measures of other entities that have similar labels or descriptions.,تعبر مقاييس الأداء المحددة من الإدارة عن وجهة نظر الإدارة في جانب من الأداء المالي للمنشأة ككل، وهي ليست بالضرورة قابلة للمقارنة مع مقاييس منشآت أخرى تحمل أسماء أو أوصافًا مماثلة.

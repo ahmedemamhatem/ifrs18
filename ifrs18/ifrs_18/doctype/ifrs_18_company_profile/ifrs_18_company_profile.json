@@ -1,0 +1,264 @@
+{
+ "actions": [],
+ "autoname": "field:company",
+ "creation": "2026-12-27 12:00:00.000000",
+ "description": "Judgements and accounting policies of one reporting entity",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "default_currency",
+  "column_1",
+  "first_application_date",
+  "early_application",
+  "section_2",
+  "invests_in_financial_assets",
+  "invests_in_property",
+  "provides_financing",
+  "activity_evidence",
+  "column_3",
+  "cash_relates_to_financing",
+  "unrelated_financing_policy",
+  "section_4",
+  "expense_presentation",
+  "fx_policy",
+  "column_5",
+  "zakat_treatment",
+  "tax_rate",
+  "section_6",
+  "interest_received_category",
+  "interest_paid_category",
+  "column_7",
+  "dividends_received_category"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency",
+   "fetch_from": "company.default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_application_date",
+   "fieldtype": "Date",
+   "label": "First Application Date",
+   "default": "2027-01-01",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "First day of the first annual period presented under IFRS 18"
+  },
+  {
+   "fieldname": "early_application",
+   "fieldtype": "Check",
+   "label": "Early Application",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Specified Main Business Activities",
+   "description": "Judge this for the reporting entity as a whole. A group uses the profile of its parent company."
+  },
+  {
+   "fieldname": "invests_in_financial_assets",
+   "fieldtype": "Check",
+   "label": "Invests in financial assets as a main business activity",
+   "default": "0"
+  },
+  {
+   "fieldname": "invests_in_property",
+   "fieldtype": "Check",
+   "label": "Invests in property as a main business activity",
+   "default": "0"
+  },
+  {
+   "fieldname": "provides_financing",
+   "fieldtype": "Check",
+   "label": "Provides financing to customers as a main business activity",
+   "default": "0"
+  },
+  {
+   "fieldname": "activity_evidence",
+   "fieldtype": "Small Text",
+   "label": "Activity Evidence",
+   "description": "Evidence for the judgement, for auditors"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cash_relates_to_financing",
+   "fieldtype": "Check",
+   "label": "Cash relates to providing financing to customers",
+   "default": "0",
+   "depends_on": "provides_financing"
+  },
+  {
+   "fieldname": "unrelated_financing_policy",
+   "fieldtype": "Select",
+   "label": "Policy for borrowings and cash not related to customer financing",
+   "options": "Financing\nOperating",
+   "default": "Financing",
+   "depends_on": "provides_financing",
+   "description": "Choosing Operating removes the subtotal before financing and income taxes"
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Presentation"
+  },
+  {
+   "fieldname": "expense_presentation",
+   "fieldtype": "Select",
+   "label": "Expense Presentation",
+   "options": "By Function\nBy Nature\nMixed",
+   "default": "By Function",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fx_policy",
+   "fieldtype": "Select",
+   "label": "Foreign Exchange Differences",
+   "options": "Trace to Source\nOperating (Undue Cost or Effort)",
+   "default": "Trace to Source",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zakat_treatment",
+   "fieldtype": "Select",
+   "label": "Zakat Treatment",
+   "options": "Income Taxes\nOperating",
+   "default": "Income Taxes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Statutory Tax Rate",
+   "default": "20",
+   "description": "Default for the tax effect of performance measure adjustments"
+  },
+  {
+   "fieldname": "section_6",
+   "fieldtype": "Section Break",
+   "label": "Cash Flow Classification",
+   "description": "Only used when the company has a specified main business activity. Automatic follows the statement of profit or loss.",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "interest_received_category",
+   "fieldtype": "Select",
+   "label": "Interest Received",
+   "options": "Automatic\nOperating\nInvesting\nFinancing",
+   "default": "Automatic"
+  },
+  {
+   "fieldname": "interest_paid_category",
+   "fieldtype": "Select",
+   "label": "Interest Paid",
+   "options": "Automatic\nOperating\nInvesting\nFinancing",
+   "default": "Automatic"
+  },
+  {
+   "fieldname": "column_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dividends_received_category",
+   "fieldtype": "Select",
+   "label": "Dividends Received",
+   "options": "Automatic\nOperating\nInvesting\nFinancing",
+   "default": "Automatic"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IFRS 18",
+ "name": "IFRS 18 Company Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Reviewer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

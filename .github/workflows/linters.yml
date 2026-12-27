@@ -1,0 +1,32 @@
+name: Linters
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ruff
+        run: |
+          pip install ruff==0.17.8
+          ruff check .
+          ruff format --check .
+      - name: Tests that need no site
+        run: python -m unittest ifrs18.tests.test_engine ifrs18.tests.test_structure -v
+      - name: JavaScript syntax
+        run: find ifrs18 -name "*.js" -print0 | xargs -0 -n1 node --check
+      - name: Semgrep
+        run: |
+          pip install semgrep
+          git clone --depth 1 https://github.com/frappe/semgrep-rules.git /tmp/frappe-semgrep-rules
+          semgrep --metrics=off --error --config /tmp/frappe-semgrep-rules/rules --config r/python.lang.correctness .

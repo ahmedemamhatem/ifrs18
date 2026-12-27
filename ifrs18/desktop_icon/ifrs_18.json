@@ -1,0 +1,19 @@
+{
+ "app": "ifrs18",
+ "creation": "2026-12-27 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 0,
+ "label": "IFRS 18",
+ "link": "/desk/ifrs-18",
+ "link_type": "External",
+ "logo_url": "/assets/ifrs18/images/ifrs18-logo.svg",
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "IFRS 18",
+ "owner": "Administrator",
+ "roles": [],
+ "standard": 1
+}

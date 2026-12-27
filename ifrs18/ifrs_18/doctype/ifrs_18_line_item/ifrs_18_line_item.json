@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "autoname": "field:code",
+ "creation": "2026-12-27 12:00:00.000000",
+ "description": "Lines of the IFRS 18 statements",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "code",
+  "label",
+  "label_ar",
+  "column_1",
+  "statement",
+  "category",
+  "sequence",
+  "paragraph",
+  "is_standard",
+  "section_2",
+  "line_group",
+  "nature",
+  "function",
+  "ias1_caption",
+  "column_3",
+  "activity_rule",
+  "operating_line",
+  "is_cash",
+  "is_fx",
+  "fx_line",
+  "section_4",
+  "cash_flow_line",
+  "column_5",
+  "cash_flow_adjustment"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "set_only_once": 1,
+   "description": "Short unique code, for example OP_MARKETING"
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label_ar",
+   "fieldtype": "Data",
+   "label": "Arabic Label"
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "statement",
+   "fieldtype": "Select",
+   "label": "Statement",
+   "options": "Profit or Loss\nOther Comprehensive Income\nFinancial Position\nCash Flows",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Operating\nInvesting\nFinancing\nIncome Taxes\nDiscontinued Operations\nNot Reclassified to Profit or Loss\nMay Be Reclassified to Profit or Loss\nNon-current Assets\nCurrent Assets\nEquity\nNon-current Liabilities\nCurrent Liabilities\nAdjustments\nWorking Capital\nOther Operating\nExchange Effect",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "description": "Order on the statement"
+  },
+  {
+   "fieldname": "paragraph",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "description": "Paragraph of IFRS 18 unless another standard is named"
+  },
+  {
+   "fieldname": "is_standard",
+   "fieldtype": "Check",
+   "label": "Is Standard",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "section_2",
+   "fieldtype": "Section Break",
+   "label": "Classification"
+  },
+  {
+   "fieldname": "line_group",
+   "fieldtype": "Select",
+   "label": "Line Group",
+   "options": "\nOperating Expense"
+  },
+  {
+   "fieldname": "nature",
+   "fieldtype": "Select",
+   "label": "Nature",
+   "options": "\nRaw Materials and Consumables\nEmployee Benefits\nDepreciation\nAmortisation\nImpairment of Non-financial Assets\nInventory Write-downs\nOther"
+  },
+  {
+   "fieldname": "function",
+   "fieldtype": "Select",
+   "label": "Function",
+   "options": "\nCost of Sales\nSelling and Distribution\nAdministrative\nResearch and Development\nOther Operating"
+  },
+  {
+   "fieldname": "ias1_caption",
+   "fieldtype": "Select",
+   "label": "IAS 1 Caption",
+   "options": "\nRevenue\nCost of sales\nOther income\nSelling and distribution expenses\nAdministrative expenses\nOther expenses\nFinance income\nFinance costs\nShare of associates and joint ventures\nIncome tax and zakat\nDiscontinued operations\nUnmapped"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "activity_rule",
+   "fieldtype": "Select",
+   "label": "Activity Rule",
+   "options": "\nCash\nFinancial Assets\nInvestment Property\nBorrowings\nZakat",
+   "read_only": 1,
+   "description": "Which main business activity or policy can move this line to operating"
+  },
+  {
+   "fieldname": "operating_line",
+   "fieldtype": "Link",
+   "label": "Operating Line",
+   "options": "IFRS 18 Line Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_cash",
+   "fieldtype": "Check",
+   "label": "Is Cash",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "is_fx",
+   "fieldtype": "Check",
+   "label": "Is Foreign Exchange",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "fx_line",
+   "fieldtype": "Link",
+   "label": "Foreign Exchange Line",
+   "options": "IFRS 18 Line Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_4",
+   "fieldtype": "Section Break",
+   "label": "Cash Flow"
+  },
+  {
+   "fieldname": "cash_flow_line",
+   "fieldtype": "Link",
+   "label": "Cash Flow Line",
+   "options": "IFRS 18 Line Item"
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cash_flow_adjustment",
+   "fieldtype": "Link",
+   "label": "Cash Flow Adjustment",
+   "options": "IFRS 18 Line Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IFRS 18",
+ "name": "IFRS 18 Line Item",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Manager",
+   "create": 1,
+   "write": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "IFRS 18 Reviewer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "search_fields": "label,statement,category",
+ "show_title_field_in_link": 1,
+ "sort_field": "sequence",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "label",
+ "track_changes": 1
+}
