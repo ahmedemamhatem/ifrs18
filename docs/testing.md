@@ -21,7 +21,7 @@ The engine tests include randomly generated ledgers that check these rules:
 ## With a site
 
 ```bash
-bench --site <test site> set-config allow_tests true --parse
+bench --site <test site> set-config allow_tests 1 --parse
 bench --site <test site> run-tests --app ifrs18
 ```
 

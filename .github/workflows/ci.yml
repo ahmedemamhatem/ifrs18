@@ -74,7 +74,7 @@ jobs:
           bench setup requirements --dev
           bench new-site test_site --db-host 127.0.0.1 --db-root-username root --db-root-password root --admin-password admin --mariadb-user-host-login-scope='%'
           bench --site test_site install-app erpnext ifrs18
-          bench --site test_site set-config allow_tests true --parse
+          bench --site test_site set-config allow_tests 1 --parse
       - name: Build assets
         working-directory: /home/runner/frappe-bench
         run: bench build --app ifrs18
