@@ -51,11 +51,12 @@ def make_account(name, parent, account_type=""):
 	return full_name
 
 
-def journal(debit, credit, amount):
+def journal(debit, credit, amount, voucher_type="Journal Entry"):
 	cost_center = frappe.get_cached_value("Company", COMPANY, "cost_center")
 	doc = frappe.get_doc(
 		{
 			"doctype": "Journal Entry",
+			"voucher_type": voucher_type,
 			"company": COMPANY,
 			"posting_date": nowdate(),
 			"accounts": [
@@ -90,11 +91,14 @@ class TestIFRS18(get_test_case()):
 			(cls.plant, cls.bank, 400),
 			(cls.bank, cls.sales, 900),
 			(cls.salary, cls.bank, 200),
-			(cls.depreciation, cls.plant, 40),
 			(cls.interest, cls.bank, 25),
 			(cls.bank, cls.deposit, 5),
 		):
 			journal(debit, credit, amount)
+		journal(cls.depreciation, cls.plant, 40, "Depreciation Entry")
+		# creating a company can commit, which would end the savepoint of a test
+		cls.group = make_company("IFRS18 Test Group", "I18G", is_group=1)
+		make_company("IFRS18 Test Child", "I18C", parent_company=cls.group)
 		api.suggest_mappings(COMPANY)
 
 	def setUp(self):
@@ -226,12 +230,9 @@ class TestIFRS18(get_test_case()):
 			self.assertGreaterEqual(api.card_accounts_to_review()["value"], 0)
 
 	def test_group(self):
-		group = make_company("IFRS18 Test Group", "I18G", is_group=1)
-		child = make_company("IFRS18 Test Child", "I18C", parent_company=group)
-		self.assertTrue(child)
 		entry = {
 			"doctype": "IFRS 18 Elimination",
-			"company": group,
+			"company": self.group,
 			"title": "Test",
 			"posting_date": nowdate(),
 			"reason": "Test",
@@ -240,7 +241,7 @@ class TestIFRS18(get_test_case()):
 		self.assertRaises(frappe.ValidationError, frappe.get_doc(entry).insert)
 		entry["items"].append({"line_item": "BS_INV", "credit": 10})
 		frappe.get_doc(entry).insert().submit()
-		args = self.args(company=group)
+		args = self.args(company=self.group)
 		rows = {r["code"]: r for r in run("IFRS 18 Consolidated Profit or Loss", args)["data"]}
 		self.assertEqual(rows["PROFIT"]["group_total"], -10)
 		rows = {r["code"]: r for r in run("IFRS 18 Consolidated Financial Position", args)["data"]}
