@@ -89,6 +89,12 @@ jobs:
       - name: Uninstall and check that nothing is left
         working-directory: /home/runner/frappe-bench
         run: |
+          count() {
+            bench --site test_site mariadb -N -e "select count(*) from tabDocType where name like 'IFRS 18%' union all select count(*) from tabRole where name like 'IFRS 18%'" | xargs
+          }
+          bench --site test_site uninstall-app ifrs18 --yes --no-backup --dry-run
+          echo "DocTypes and roles after a dry run: $(count)"
+          test "$(count)" = "12 2"
           bench --site test_site uninstall-app ifrs18 --yes --no-backup
-          left=$(bench --site test_site mariadb -N -e "select count(*) from tabDocType where name like 'IFRS 18%' union all select count(*) from tabRole where name like 'IFRS 18%'" | awk '{total += $1} END {print total}')
-          test "$left" = "0"
+          echo "DocTypes and roles after uninstall: $(count)"
+          test "$(count)" = "0 0"
