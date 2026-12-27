@@ -52,6 +52,12 @@ def sync_lines():
 
 def delete_company_setup(doc, method=None):
 	"""Remove the setup of a deleted company. Submitted documents still block the deletion."""
-	for doctype in ("IFRS 18 Account Mapping", "IFRS 18 Function Rule", "IFRS 18 Company Profile"):
-		for name in frappe.get_all(doctype, filters={"company": doc.name}, pluck="name", order_by="name asc"):
-			frappe.delete_doc(doctype, name, ignore_permissions=True, force=True)
+	frappe.flags.in_ifrs18_company_delete = True
+	try:
+		for doctype in ("IFRS 18 Account Mapping", "IFRS 18 Function Rule", "IFRS 18 Company Profile"):
+			for name in frappe.get_all(
+				doctype, filters={"company": doc.name}, pluck="name", order_by="name asc"
+			):
+				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True)
+	finally:
+		frappe.flags.in_ifrs18_company_delete = False

@@ -91,6 +91,16 @@ add its texts to `DETAILS` and add a figure. The tests require one result for ea
 - Applies `build_match_conditions("GL Entry")`, so user permissions work as in ERPNext.
 - Never writes to an ERPNext table.
 
+## Periods of entries
+
+`core.entry_applies` decides whether a reclassification or elimination counts in a period. With `from_date`, the period must
+match exactly. Without it, the period must contain `posting_date`. Documents with balance sheet lines need `from_date`.
+
+## Approval and access
+
+`approval.is_restricted` reads the user's match conditions on GL Entry. Any condition besides `company` means that the user sees
+part of the ledger. `approval.check_second_person` applies the company profile's `separate_approver` setting.
+
 ## Whitelisted methods
 
 | Method | Checks |
@@ -102,13 +112,16 @@ add its texts to `DETAILS` and add a figure. The tests require one result for ea
 | `ifrs18.api.draft_eliminations` | POST, every company of the group, access to the report, create permission on eliminations |
 | `ifrs18.api.draft_notes`, `IFRS 18 Note.rewrite` | Company, access to the Compliance Check, create or write permission on notes |
 | `ifrs18.api.export_pack` | Company, access to each report, export permission on GL Entry |
-| `ifrs18.api.card_*` | Access to the related report |
-| `IFRS 18 Statement Snapshot.check_ledger` | Read permission on the snapshot |
+| `ifrs18.api.card_*` | Access to the related report. Returns no value without it |
+| `IFRS 18 Statement Snapshot.check_ledger` | Read permission on the stored snapshot, and access to the whole ledger |
+
+Document methods load the document from the database, because a browser sends its own copy.
 
 ## Hooks
 
 | Hook | Purpose |
 |---|---|
+| `has_permission`, `permission_query_conditions` | Hide snapshots, notes and eliminations from users who see part of the ledger |
 | `before_install` | Creates the two roles |
 | `after_install`, `after_migrate` | Creates missing lines and refreshes technical fields. Keeps user labels and order |
 | `Company.on_trash` | Deletes the setup of a deleted company. Submitted documents still block deletion |

@@ -28,7 +28,7 @@ bench --site <test site> run-tests --app ifrs18
 ```
 
 Use an empty test site. **Never run tests on a production site.** The integration tests post vouchers, compare profit with
-ERPNext's own report, and check permissions, approval, snapshots, export, consolidation, drafted eliminations, the guided setup, notes and the compliance check.
+ERPNext's own report, and check permissions, approval by a second person, snapshots, export, consolidation, drafted eliminations, the guided setup, notes and the compliance check.
 
 ## Continuous integration
 

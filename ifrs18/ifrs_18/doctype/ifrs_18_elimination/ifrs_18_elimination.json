@@ -10,6 +10,7 @@
   "company",
   "title",
   "column_1",
+  "from_date",
   "posting_date",
   "source",
   "nci_profit",
@@ -44,13 +45,19 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "description": "Needed for balance sheet lines. The entry then counts only in statements for exactly this period."
+  },
+  {
    "fieldname": "posting_date",
    "fieldtype": "Date",
    "label": "Posting Date",
    "reqd": 1,
    "in_list_view": 1,
    "default": "Today",
-   "description": "The worksheet entry counts only in periods that contain this date. Repeat it for each reporting period."
+   "description": "With a period start, this is the last day of the period. Without one, the entry counts in every period that contains this date."
   },
   {
    "fieldname": "source",
@@ -122,7 +129,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-27 20:00:00.000000",
+ "modified": "2026-12-27 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "IFRS 18",
  "name": "IFRS 18 Elimination",

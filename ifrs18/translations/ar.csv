@@ -614,3 +614,18 @@ IFRS 18 Mapping Coverage,نسبة تغطية التصنيف - المعيار 18
 IFRS 18 Accounts to Review,حسابات للمراجعة - المعيار 18
 IFRS 18 Operating Profit,الربح التشغيلي - المعيار 18
 {0} accounts have no approved mapping.,عدد الحسابات التي ليس لها تصنيف معتمد: {0}.
+You can see only part of the ledger. This needs access to the whole company.,يمكنك رؤية جزء من دفتر الأستاذ فقط. يتطلب هذا صلاحية على الشركة كاملة.
+You prepared this. The company profile requires another person to approve it.,أنت من أعد هذا المستند. يشترط ملف الشركة أن يعتمده شخص آخر.
+"You can see only part of the ledger, so these figures are incomplete.",يمكنك رؤية جزء من دفتر الأستاذ فقط، لذلك هذه الأرقام غير مكتملة.
+{0} submitted entries belong to another reporting period and are not included.,مستندات معتمدة تخص فترة تقرير أخرى ولم تدرج، وعددها: {0}.
+{0} entries with balance sheet lines have no period start and may count more than once. Amend them.,مستندات فيها بنود من قائمة المركز المالي وليس لها بداية فترة، وقد تحسب أكثر من مرة. عدلها. العدد: {0}.
+{0} settings changed after the last review. Have the basis of presentation note approved again.,إعدادات تغيرت بعد آخر مراجعة، وعددها: {0}. اطلب اعتماد إيضاح أساس العرض من جديد.
+Only a System Manager can remove the rule that another person approves,لا يمكن إلغاء شرط اعتماد شخص آخر إلا بواسطة مدير النظام
+Period Start must be on or before Posting Date,يجب ألا تكون بداية الفترة بعد تاريخ المستند
+"Enter Period Start. Balance sheet amounts are cumulative, so the entry must belong to one reporting period.",أدخل بداية الفترة. مبالغ قائمة المركز المالي تراكمية، لذلك يجب أن يخص المستند فترة تقرير واحدة.
+Period Start,بداية الفترة
+Needed for balance sheet lines. The entry then counts only in statements for exactly this period.,مطلوبة لبنود قائمة المركز المالي. عندها يحسب المستند فقط في القوائم التي تغطي هذه الفترة بالضبط.
+"With a period start, this is the last day of the period. Without one, the entry counts in every period that contains this date.",مع بداية فترة يكون هذا آخر يوم في الفترة. وبدونها يحسب المستند في كل فترة تشمل هذا التاريخ.
+Prepared By,أعده
+Another Person Must Approve,يجب أن يعتمد شخص آخر
+Nobody can approve or submit what they prepared or last changed. Only a System Manager can turn this off.,لا يمكن لأحد أن يعتمد ما أعده أو كان آخر من عدله. لا يوقف هذا الخيار إلا مدير النظام.

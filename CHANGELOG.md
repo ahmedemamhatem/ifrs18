@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.2
+
+Fixes
+
+- Eliminations and reclassifications with balance sheet lines were counted once in every period. They now have a
+  **Period Start** and count only in a statement for exactly that period
+- **Compare With Ledger** trusted the copy of the snapshot that the browser sent. It now uses the stored one, and so does
+  **Rewrite From Figures** on notes
+- Users who can see only part of a ledger, for example by cost center, could open snapshots, notes and eliminations of the
+  whole company, and could mark a snapshot as changed by mistake. Both are blocked, and their reports say that the figures
+  are incomplete
+- The names of the approver and the preparer of a mapping can no longer be set by the browser
+- Workspace cards show N/A instead of an error to users without access to the reports
+- The Excel export no longer fails on names with control characters
+
+New
+
+- Company profile: **Another Person Must Approve**. Off by default
+- Compliance Check: asks for judgement when policies, function rules, performance measures or added lines changed
+  after the last review
+
+Upgrade with `bench migrate`, then restart. Submitted entries with balance sheet lines and no period start still count as
+before, and the reports ask you to amend them. For mappings made before this version, the preparer is the person who
+created them.
+
 ## 1.1.1
 
 - Compliance Check: "A reviewer approved every classification in use" now fails when accounts have no mapping at

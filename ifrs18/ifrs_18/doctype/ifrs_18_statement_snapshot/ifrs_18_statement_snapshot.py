@@ -9,6 +9,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, now_datetime
 
+from ifrs18.approval import check_not_restricted, check_submitter
+
 
 class IFRS18StatementSnapshot(Document):
 	def validate(self):
@@ -18,6 +20,7 @@ class IFRS18StatementSnapshot(Document):
 	def before_submit(self):
 		from ifrs18.engine.gl import get_unapproved_accounts
 
+		check_submitter(self)
 		pending = get_unapproved_accounts(self.company)
 		if pending:
 			frappe.throw(
@@ -35,6 +38,7 @@ class IFRS18StatementSnapshot(Document):
 	def build_content(self):
 		from ifrs18.engine.reports import run
 
+		check_not_restricted()
 		result = run(
 			self.report,
 			{
@@ -57,10 +61,12 @@ class IFRS18StatementSnapshot(Document):
 	@frappe.whitelist()
 	def check_ledger(self) -> str:
 		"""Compare the frozen statement with the ledger as it is now."""
-		self.check_permission("read")
-		if self.docstatus != 1:
+		# the browser sends its own copy of the document, so the stored fingerprint must decide
+		doc = frappe.get_doc(self.doctype, self.name)
+		doc.check_permission("read")
+		if doc.docstatus != 1:
 			frappe.throw(_("Submit the snapshot first"))
-		return self.refresh_status()
+		return doc.refresh_status()
 
 	def refresh_status(self):
 		matches = get_hash(self.build_content()) == self.content_hash

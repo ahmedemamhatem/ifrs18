@@ -14,9 +14,19 @@ they decide where most income and expenses appear.
 The two IFRS 18 roles do not open the ledger by themselves. Each user also needs an ERPNext role with report access
 to GL Entry, such as Accounts User or Accounts Manager. Company user permissions apply to every report and export.
 
-If user permissions hide part of the ledger from someone, that person's statements will be incomplete. The report
-warns when a statement does not balance, but a hidden profit or loss account cannot be detected this way. Prepare
-statements with a user who can see the whole company.
+If user permissions hide part of the ledger from someone, for example by cost center, that person's statements are
+incomplete and each report says so. That person cannot open snapshots, notes or eliminations, or run the intercompany
+matching. Prepare statements with a user who can see the whole company.
+
+### Require a second person
+
+Turn on **Another Person Must Approve** in the company profile, so that nobody can approve a mapping they prepared, or submit
+a reclassification, elimination, note or snapshot they created or last changed. It is off by default. An IFRS 18 Manager can
+turn it on, and only a System Manager can turn it off.
+
+Company policies, function rules, performance measures and lines you add yourself have no approval step. When one of them
+changes after the last review, the Compliance Check shows *Needs Your Judgement* next to the approval requirement. The last
+review is the submitted Basis of Presentation note of the period or, without one, the latest mapping approval.
 
 ## 2. Create the company profile
 

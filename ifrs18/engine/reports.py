@@ -7,6 +7,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, escape_html, flt, formatdate, getdate
 
+from ifrs18.approval import is_restricted
 from ifrs18.engine import cashflow, consolidate, core, position
 from ifrs18.engine.gl import Ledger, check_company, get_catalog, get_periods, get_profile
 
@@ -127,6 +128,8 @@ def summary_card(label, value, currency, datatype="Currency"):
 def build_message(ledgers, facts=(), balance=(), difference=None, extra=()):
 	"""Everything a reader must know before relying on the figures."""
 	notes = list(extra)
+	if is_restricted():
+		notes.insert(0, _("You can see only part of the ledger, so these figures are incomplete."))
 	for ledger in ledgers:
 		name = escape_html(ledger.company)
 		if not ledger.profile["exists"]:
@@ -149,6 +152,7 @@ def build_message(ledgers, facts=(), balance=(), difference=None, extra=()):
 			)
 		if ledger.has_dimension_filter():
 			notes.append(_("Reclassifications are left out because a dimension filter is active."))
+		notes += [f"{name}: {note}" for note in entry_notes(ledger)]
 	unmapped = {f["account"] for f in facts if f["line"] == "OP_UNMAPPED"} | {
 		r.get("account") for r in balance if r["line"] in core.UNMAPPED_LINES
 	}
@@ -610,21 +614,34 @@ def get_group(filters):
 	return [Ledger(c.name, filters, catalog, profile) for c in companies], profile, catalog
 
 
-def get_eliminations(company, period):
-	entries = []
-	for name in frappe.get_all(
+def get_elimination_names(company, period):
+	"""Return ``(names that count in the period, names that belong to an overlapping period)``."""
+	matching, other = [], []
+	for row in frappe.get_all(
 		"IFRS 18 Elimination",
-		filters={
-			"company": company,
-			"docstatus": 1,
-			"posting_date": ["between", [period["from_date"], period["to_date"]]],
-		},
-		pluck="name",
+		filters={"company": company, "docstatus": 1, "posting_date": [">=", period["from_date"]]},
+		fields=["name", "from_date", "posting_date"],
 		order_by="posting_date asc, name asc",
 	):
+		dates = (getdate(row.from_date) if row.from_date else None, getdate(row.posting_date))
+		if core.entry_applies(*dates, period):
+			matching.append(row.name)
+		elif core.entry_overlaps(*dates, period):
+			other.append(row.name)
+	return matching, other
+
+
+def get_eliminations(company, period):
+	entries = []
+	for name in get_elimination_names(company, period)[0]:
 		doc = frappe.get_cached_doc("IFRS 18 Elimination", name)
 		entries.append(
-			{"name": name, "rows": [r.as_dict() for r in doc.items], "nci_profit": flt(doc.nci_profit)}
+			{
+				"name": name,
+				"from_date": doc.from_date,
+				"rows": [r.as_dict() for r in doc.items],
+				"nci_profit": flt(doc.nci_profit),
+			}
 		)
 	return entries
 
@@ -635,6 +652,7 @@ def collect_group(filters, get_records, get_elimination_records):
 	periods = get_periods(filters)
 	ledgers, profile, catalog = get_group(filters)
 	records, keys, columns, nci = [], [], [], {}
+	others, undated = set(), set()
 	for index, ledger in enumerate(ledgers):
 		keys.append(f"c{index}")
 		columns.append((f"c{index}", ledger.company))
@@ -656,7 +674,16 @@ def collect_group(filters, get_records, get_elimination_records):
 			columns.append((key, _("Group {0}").format(formatdate(period["to_date"]))))
 			records += [{**r, "key": key} for r in current]
 		nci[key] = sum(e["nci_profit"] for e in entries)
+		others |= set(get_elimination_names(filters.company, period)[1])
+		undated |= {
+			e["name"]
+			for e in entries
+			if not e["from_date"]
+			and any(catalog[r["line_item"]]["statement"] == "Financial Position" for r in e["rows"])
+		}
 	return frappe._dict(
+		other_period_entries=others,
+		undated_entries=undated,
 		periods=periods,
 		ledgers=ledgers,
 		profile=profile,
@@ -716,13 +743,33 @@ def consolidated_financial_position(filters):
 	return group_result(filters, group, rows, message)
 
 
+def entry_notes(source):
+	"""Warn about reclassifications or eliminations that are left out, or that may count twice."""
+	notes = []
+	if source.other_period_entries:
+		notes.append(
+			_("{0} submitted entries belong to another reporting period and are not included.").format(
+				len(source.other_period_entries)
+			)
+		)
+	if source.undated_entries:
+		notes.append(
+			_(
+				"{0} entries with balance sheet lines have no period start and may count more than once. Amend them."
+			).format(len(source.undated_entries))
+		)
+	return notes
+
+
 def group_notes(group):
+	notes = entry_notes(group)
 	if any(r["key"] == consolidate.ELIMINATIONS for r in group.records):
-		return []
+		return notes
 	return [
+		*notes,
 		_(
 			"No submitted eliminations exist for this period. Without them this is a combination, not a consolidation."
-		)
+		),
 	]
 
 

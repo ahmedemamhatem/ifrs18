@@ -6,6 +6,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import now_datetime
 
+from ifrs18.approval import check_second_person
+
 APPROVER_ROLES = {"IFRS 18 Reviewer", "System Manager"}
 CLASSIFICATION_FIELDS = (
 	"line_item",
@@ -68,12 +70,18 @@ class IFRS18AccountMapping(Document):
 	def validate_status(self):
 		before = self.get_doc_before_save()
 		was_approved = bool(before and before.status == "Approved")
+		is_changed = not before or any(self.has_value_changed(f) for f in CLASSIFICATION_FIELDS)
+		# read-only fields can still be sent by a client, so the stored names are always put back
+		self.prepared_by = frappe.session.user if is_changed else before.prepared_by or before.owner
 		if self.status == "Approved" and not was_approved:
 			self.check_approver()
+			check_second_person(self.company, self.prepared_by)
 			self.approved_by, self.approved_on = frappe.session.user, now_datetime()
-		elif was_approved and any(self.has_value_changed(f) for f in CLASSIFICATION_FIELDS):
+		elif was_approved and is_changed:
 			# an approval covers one exact classification
 			self.status = "Suggested"
+		elif was_approved:
+			self.approved_by, self.approved_on = before.approved_by, before.approved_on
 		if self.status != "Approved":
 			self.approved_by = self.approved_on = None
 

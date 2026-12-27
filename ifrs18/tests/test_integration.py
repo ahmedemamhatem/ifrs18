@@ -10,8 +10,10 @@ import frappe
 from frappe.utils import flt, get_year_ending, get_year_start, nowdate
 
 from ifrs18 import api
+from ifrs18.approval import is_restricted
 from ifrs18.compat import get_test_case
 from ifrs18.engine.reports import BUILDERS, run
+from ifrs18.ifrs_18.doctype.ifrs_18_statement_snapshot.ifrs_18_statement_snapshot import get_hash
 from ifrs18.install import sync_lines
 
 COMPANY = "IFRS18 Test Company"
@@ -218,7 +220,115 @@ class TestIFRS18(get_test_case()):
 		snapshot.submit()
 		self.assertEqual(snapshot.check_ledger(), "Matches Ledger")
 		journal(self.salary, self.bank, 1)
+		# a browser can send any fingerprint, so only the stored one counts
+		snapshot.content_hash = get_hash(snapshot.build_content())
 		self.assertEqual(snapshot.check_ledger(), "Ledger Changed")
+		self.assertEqual(
+			frappe.db.get_value("IFRS 18 Statement Snapshot", snapshot.name, "status"), "Ledger Changed"
+		)
+
+	def approve_all(self):
+		names = frappe.get_all(
+			"IFRS 18 Account Mapping", filters={"company": COMPANY, "status": "Suggested"}, pluck="name"
+		)
+		api.approve_mappings(names)
+
+	def make_user(self, email, *roles):
+		if not frappe.db.exists("User", email):
+			user = frappe.get_doc(
+				{"doctype": "User", "email": email, "first_name": "Test", "send_welcome_email": 0}
+			).insert()
+			user.add_roles(*roles)
+		return email
+
+	def test_limited_user_cannot_see_whole_company_figures(self):
+		self.approve_all()
+		snapshot = frappe.get_doc(
+			{"doctype": "IFRS 18 Statement Snapshot", "report": PL, **self.args()}
+		).insert()
+		snapshot.submit()
+		email = self.make_user("ifrs18-limited@example.com", "IFRS 18 Reviewer", "Accounts Manager")
+		permission = {"doctype": "User Permission", "user": email}
+		frappe.get_doc({**permission, "allow": "Company", "for_value": COMPANY}).insert()
+		names = lambda: frappe.get_list("IFRS 18 Statement Snapshot", pluck="name")
+		try:
+			frappe.set_user(email)
+			self.assertFalse(is_restricted())
+			self.assertIn(snapshot.name, names())
+			self.assertTrue(frappe.has_permission(snapshot.doctype, "read", snapshot))
+			self.assertEqual(snapshot.check_ledger(), "Matches Ledger")
+
+			frappe.set_user("Administrator")
+			cost_center = frappe.get_cached_value("Company", COMPANY, "cost_center")
+			frappe.get_doc({**permission, "allow": "Cost Center", "for_value": cost_center}).insert()
+			frappe.set_user(email)
+			self.assertTrue(is_restricted())
+			self.assertEqual(names(), [])
+			self.assertFalse(frappe.has_permission(snapshot.doctype, "read", snapshot))
+			self.assertRaises(frappe.PermissionError, snapshot.check_ledger)
+			self.assertIn("only part of the ledger", run(PL, self.args())["message"])
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_cards_do_not_fail_without_report_access(self):
+		email = self.make_user("ifrs18-no-ledger@example.com", "System Manager")
+		try:
+			frappe.set_user(email)
+			for card in (
+				api.card_operating_profit,
+				api.card_mapping_coverage,
+				api.card_accounts_to_review,
+			):
+				self.assertIsNone(card()["value"])
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_second_person_approves(self):
+		profile = frappe.get_doc(
+			{"doctype": "IFRS 18 Company Profile", "company": COMPANY, "separate_approver": 1}
+		).insert()
+		mapping = frappe.get_doc("IFRS 18 Account Mapping", {"account": self.salary})
+		self.assertEqual(mapping.prepared_by, "Administrator")
+		mapping.status = "Approved"
+		self.assertRaises(frappe.PermissionError, mapping.save)
+		entry = frappe.get_doc(
+			{
+				"doctype": "IFRS 18 Reclassification",
+				"company": COMPANY,
+				"title": "Test",
+				"posting_date": nowdate(),
+				"reason": "Test",
+				"items": [{"from_line": "OP_ADMIN", "to_line": "FIN_LEASE", "amount": -10}],
+			}
+		).insert()
+		self.assertRaises(frappe.PermissionError, entry.submit)
+
+		email = self.make_user("ifrs18-reviewer@example.com", "IFRS 18 Reviewer", "Accounts Manager")
+		try:
+			frappe.set_user(email)
+			mapping.reload()
+			mapping.status, mapping.prepared_by = "Approved", "forged@example.com"
+			mapping.save()
+			self.assertEqual((mapping.approved_by, mapping.prepared_by), (email, "Administrator"))
+			frappe.get_doc("IFRS 18 Reclassification", entry.name).submit()
+			# the reviewer can edit the profile, but cannot switch the rule off
+			profile.reload()
+			profile.separate_approver = 0
+			self.assertRaises(frappe.PermissionError, profile.save)
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_setting_changed_after_approval_needs_judgement(self):
+		profile = frappe.get_doc({"doctype": "IFRS 18 Company Profile", "company": COMPANY}).insert()
+		self.approve_all()
+		self.assertEqual(self.compliance()["approved"], "Pass")
+		profile.reload()
+		profile.tax_rate = 15
+		profile.save()
+		self.assertEqual(self.compliance()["approved"], "Needs Your Judgement")
+
+	def test_export_removes_control_characters(self):
+		self.assertEqual(api.excel_text("Bank\x02 A"), "Bank A")
 
 	def test_export_pack(self):
 		args = self.args()
@@ -242,8 +352,14 @@ class TestIFRS18(get_test_case()):
 		}
 		self.assertRaises(frappe.ValidationError, frappe.get_doc(entry).insert)
 		entry["items"].append({"line_item": "BS_INV", "credit": 10})
-		frappe.get_doc(entry).insert().submit()
+		# balance sheet lines need a period
+		self.assertRaises(frappe.ValidationError, frappe.get_doc(entry).insert)
 		args = self.args(company=self.group)
+		entry.update({"from_date": args["from_date"], "posting_date": args["to_date"]})
+		frappe.get_doc(entry).insert().submit()
+		partial = run("IFRS 18 Consolidated Profit or Loss", {**args, "to_date": nowdate()})
+		if nowdate() != args["to_date"]:
+			self.assertIn("another reporting period", partial["message"])
 		rows = {r["code"]: r for r in run("IFRS 18 Consolidated Profit or Loss", args)["data"]}
 		self.assertEqual(rows["PROFIT"]["group_total"], -10)
 		rows = {r["code"]: r for r in run("IFRS 18 Consolidated Financial Position", args)["data"]}

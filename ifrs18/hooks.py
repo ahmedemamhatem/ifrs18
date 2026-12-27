@@ -31,6 +31,10 @@ after_migrate = ["ifrs18.install.after_migrate"]
 before_tests = "ifrs18.tests.setup.before_tests"
 after_uninstall = "ifrs18.uninstall.after_uninstall"
 
+WHOLE_COMPANY_DOCTYPES = ("IFRS 18 Statement Snapshot", "IFRS 18 Note", "IFRS 18 Elimination")
+has_permission = dict.fromkeys(WHOLE_COMPANY_DOCTYPES, "ifrs18.approval.has_permission")
+permission_query_conditions = dict.fromkeys(WHOLE_COMPANY_DOCTYPES, "ifrs18.approval.query_conditions")
+
 doc_events = {
 	"Company": {"on_trash": "ifrs18.install.delete_company_setup"},
 }

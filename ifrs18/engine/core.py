@@ -132,6 +132,21 @@ def build_periods(from_date, to_date, periodicity="Whole Period", comparatives=1
 # --------------------------------------------------------------------------- mapping
 
 
+def entry_applies(from_date, posting_date, period):
+	"""Does a reclassification or elimination count in this period?
+
+	Balance sheet amounts are cumulative, so an entry with a period start belongs to exactly one reporting
+	period. Without one, it counts in every period that contains its date.
+	"""
+	if from_date:
+		return from_date == period["from_date"] and posting_date == period["to_date"]
+	return period["from_date"] <= posting_date <= period["to_date"]
+
+
+def entry_overlaps(from_date, posting_date, period):
+	return (from_date or posting_date) <= period["to_date"] and posting_date >= period["from_date"]
+
+
 def resolve_mappings(accounts, mappings):
 	"""Give every ledger account its own mapping, or that of its nearest mapped parent."""
 	resolved = {}

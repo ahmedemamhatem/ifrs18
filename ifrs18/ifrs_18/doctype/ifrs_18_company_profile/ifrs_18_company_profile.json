@@ -12,6 +12,7 @@
   "column_1",
   "first_application_date",
   "early_application",
+  "separate_approver",
   "section_2",
   "invests_in_financial_assets",
   "invests_in_property",
@@ -76,6 +77,12 @@
    "label": "Early Application",
    "read_only": 1,
    "default": "0"
+  },
+  {
+   "fieldname": "separate_approver",
+   "fieldtype": "Check",
+   "label": "Another Person Must Approve",
+   "description": "Nobody can approve or submit what they prepared or last changed. Only a System Manager can turn this off."
   },
   {
    "fieldname": "section_2",
@@ -241,7 +248,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-27 20:00:00.000000",
+ "modified": "2026-12-27 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "IFRS 18",
  "name": "IFRS 18 Company Profile",

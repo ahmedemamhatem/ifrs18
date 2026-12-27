@@ -258,18 +258,23 @@ def draft_eliminations(company: str, from_date: str, to_date: str, finance_book:
 	created, kept = [], []
 	for kind in (intercompany.RESULT, intercompany.BALANCE):
 		rows = intercompany.draft_rows(pairs, kind)
-		existing = frappe.get_all(
-			ELIMINATION,
-			filters={
-				"company": company,
-				"source": kind,
-				"docstatus": ["<", 2],
-				"posting_date": ["between", [from_date, to_date]],
-			},
-			fields=["name", "docstatus"],
-			order_by="docstatus desc, name asc",
-			limit=1,
-		)
+		existing = [
+			row
+			for row in frappe.get_all(
+				ELIMINATION,
+				filters={
+					"company": company,
+					"source": kind,
+					"docstatus": ["<", 2],
+					"posting_date": ["between", [from_date, to_date]],
+				},
+				fields=["name", "docstatus", "from_date", "posting_date"],
+				order_by="docstatus desc, name asc",
+			)
+			# entries of version 1.1.1 and earlier have no period start
+			if not row.from_date
+			or (getdate(row.from_date), getdate(row.posting_date)) == (getdate(from_date), getdate(to_date))
+		]
 		if existing and existing[0].docstatus == 1:
 			kept.append(existing[0].name)
 			continue
@@ -280,6 +285,7 @@ def draft_eliminations(company: str, from_date: str, to_date: str, finance_book:
 			{
 				"company": company,
 				"source": kind,
+				"from_date": from_date,
 				"posting_date": to_date,
 				"title": f"{_('Intercompany')}: {_(kind)}",
 				"reason": _(
@@ -318,9 +324,13 @@ def draft_notes(company: str, from_date: str, to_date: str) -> dict:
 	return {"created": created, "kept": len(needed) - len(created)}
 
 
-def check_report_permission(report):
+def can_open_report(report):
 	doc = frappe.get_cached_doc("Report", report)
-	if not doc.is_permitted() or not frappe.has_permission(doc.ref_doctype, "report"):
+	return bool(doc.is_permitted() and frappe.has_permission(doc.ref_doctype, "report"))
+
+
+def check_report_permission(report):
+	if not can_open_report(report):
 		frappe.throw(_("You do not have access to {0}").format(_(report)), frappe.PermissionError)
 
 
@@ -391,24 +401,28 @@ def export_pack(
 
 def excel_text(value):
 	"""Stop text from the database being read as a formula by a spreadsheet program."""
-	text = "" if value is None else str(value)
+	from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+
+	text = "" if value is None else ILLEGAL_CHARACTERS_RE.sub("", str(value))
 	return f"'{text}" if text[:1] in ("=", "+", "-", "@") else text
 
 
 # --------------------------------------------------------------------------- number cards
 
 
-def _card_company():
+def _card_company(report):
+	"""The user's company, or nothing when the user cannot open the report behind the card."""
+	if not can_open_report(report):
+		return None
 	company = frappe.defaults.get_user_default("Company")
 	return company if company and frappe.has_permission("Company", "read", doc=company) else None
 
 
 @frappe.whitelist()
 def card_operating_profit(filters: str | dict | None = None) -> dict:
-	check_report_permission("IFRS 18 Statement of Profit or Loss")
-	company = _card_company()
+	company = _card_company("IFRS 18 Statement of Profit or Loss")
 	if not company:
-		return {"value": 0, "fieldtype": "Currency"}
+		return {"value": None, "fieldtype": "Currency"}
 	today = getdate(nowdate())
 	years = frappe.get_all(
 		"Fiscal Year",
@@ -438,10 +452,9 @@ def card_operating_profit(filters: str | dict | None = None) -> dict:
 
 @frappe.whitelist()
 def card_accounts_to_review(filters: str | dict | None = None) -> dict:
-	check_report_permission("IFRS 18 Readiness and Exceptions")
-	company = _card_company()
+	company = _card_company("IFRS 18 Readiness and Exceptions")
 	return {
-		"value": len(get_unapproved_accounts(company)) if company else 0,
+		"value": len(get_unapproved_accounts(company)) if company else None,
 		"fieldtype": "Int",
 		"route": ["query-report", "IFRS 18 Readiness and Exceptions"],
 		"route_options": {"company": company},
@@ -450,10 +463,11 @@ def card_accounts_to_review(filters: str | dict | None = None) -> dict:
 
 @frappe.whitelist()
 def card_mapping_coverage(filters: str | dict | None = None) -> dict:
-	check_report_permission("IFRS 18 Readiness and Exceptions")
-	company = _card_company()
-	used = len(get_used_accounts(company)) if company else 0
-	pending = len(get_unapproved_accounts(company)) if company else 0
+	company = _card_company("IFRS 18 Readiness and Exceptions")
+	if not company:
+		return {"value": None, "fieldtype": "Percent"}
+	used = len(get_used_accounts(company))
+	pending = len(get_unapproved_accounts(company))
 	return {
 		"value": round(100 * (used - pending) / used, 1) if used else 0,
 		"fieldtype": "Percent",

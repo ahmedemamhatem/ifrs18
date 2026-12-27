@@ -11,6 +11,9 @@ MANDATORY_FROM = "2027-01-01"
 
 class IFRS18CompanyProfile(Document):
 	def validate(self):
+		before = self.get_doc_before_save()
+		if before and before.separate_approver and not self.separate_approver:
+			self.check_can_relax()
 		self.early_application = cint(getdate(self.first_application_date) < getdate(MANDATORY_FROM))
 		if not self.provides_financing:
 			self.cash_relates_to_financing = 0
@@ -23,4 +26,15 @@ class IFRS18CompanyProfile(Document):
 				_("Record the evidence for the main business activity. Auditors will ask for it."),
 				indicator="orange",
 				alert=True,
+			)
+
+	def on_trash(self):
+		if self.separate_approver and not frappe.flags.in_ifrs18_company_delete:
+			self.check_can_relax()
+
+	def check_can_relax(self):
+		if "System Manager" not in frappe.get_roles():
+			frappe.throw(
+				_("Only a System Manager can remove the rule that another person approves"),
+				frappe.PermissionError,
 			)

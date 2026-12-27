@@ -213,7 +213,7 @@ GOOD = {
 	"notes_draft": [],
 	**dict.fromkeys(
 		(
-			"unmapped_result unapproved stale_answers profit_difference subtotal_prohibited "
+			"unmapped_result unapproved changed_settings stale_answers profit_difference subtotal_prohibited "
 			"provides_financing borrowings_without_relation unclear_exchange without_function without_nature "
 			"oci_accounts oci_without_line unmapped_balance position_difference cash_difference measures "
 			"measure_warnings before_first_year early_application without_caption is_group eliminations"
@@ -260,6 +260,7 @@ class TestChecks(unittest.TestCase):
 			({"answers": {**ANSWERS, "invests_in_property": "Not Sure"}}, "activities"),
 			({"traces_exchange": False}, "exchange"),
 			({"early_application": True}, "first_application"),
+			({"changed_settings": 2}, "approved"),
 			({"notes_draft": ["x"]}, "notes"),
 		):
 			self.assertEqual(self.results(**change)[code]["result"], checks.JUDGEMENT, change)

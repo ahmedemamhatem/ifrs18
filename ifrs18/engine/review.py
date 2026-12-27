@@ -3,6 +3,7 @@
 
 """Compliance check, unusual movements, intercompany matching and the figures for the notes."""
 
+import json
 from collections import defaultdict
 from datetime import timedelta
 
@@ -10,6 +11,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, formatdate, getdate
 
+from ifrs18.approval import check_not_restricted
 from ifrs18.engine import advisor, alerts, checks, core, evidence, group_gl, intercompany, notes, position
 from ifrs18.engine.gl import Ledger, get_periods, get_usage_since_approval
 from ifrs18.engine.reports import (
@@ -82,6 +84,50 @@ def note_status(company, period, needed):
 	return missing, [_(n) for n in needed if found.get(n) == 0]
 
 
+def count_changed_settings(company, period, approvals):
+	"""Settings that move figures but need no approval of their own, changed after the last review.
+
+	The review is the approved note on the basis of presentation, or else the last approved mapping.
+	"""
+	reviewed = (
+		frappe.get_all(
+			"IFRS 18 Note",
+			filters={
+				"company": company,
+				"note_type": notes.BASIS,
+				"from_date": period["from_date"],
+				"to_date": period["to_date"],
+				"docstatus": 1,
+			},
+			pluck="modified",
+			order_by="modified desc",
+			limit=1,
+		)
+		or sorted(approvals)[-1:]
+	)
+	if not reviewed:
+		return 0
+	deleted = frappe.get_all(
+		"Deleted Document",
+		filters={
+			"deleted_doctype": ["in", ["IFRS 18 Function Rule", "IFRS 18 Performance Measure"]],
+			"creation": [">", reviewed[0]],
+		},
+		pluck="data",
+		order_by="creation asc",
+	)
+	removed = sum(json.loads(data or "{}").get("company") == company for data in deleted)
+	return removed + sum(
+		frappe.db.count(doctype, {**filters, "modified": [">", reviewed[0]]})
+		for doctype, filters in (
+			("IFRS 18 Company Profile", {"company": company}),
+			("IFRS 18 Function Rule", {"company": company}),
+			("IFRS 18 Performance Measure", {"company": company}),
+			("IFRS 18 Line Item", {"is_standard": 0}),
+		)
+	)
+
+
 def compliance_figures(filters):
 	filters.comparatives, filters.periodicity = 1, "Whole Period"
 	periods = get_periods(filters)
@@ -131,6 +177,11 @@ def compliance_figures(filters):
 			{r["account"] for r in records if r["account"] in used and r["line"] in core.UNMAPPED_LINES}
 		),
 		"unapproved": len([a for a in used if (ledger.mappings.get(a) or {}).get("status") != "Approved"]),
+		"changed_settings": count_changed_settings(
+			filters.company,
+			current,
+			[m["approved_on"] for a in used if (m := ledger.mappings.get(a)) and m.get("approved_on")],
+		),
 		"profile_exists": profile["exists"],
 		"has_evidence": bool(profile["evidence"]),
 		"answers": profile["answers"],
@@ -319,6 +370,7 @@ def movements(filters):
 
 def get_pairs(filters):
 	"""Return ``(pairs, ledgers, purchases that went to assets, period)`` for one group."""
+	check_not_restricted()
 	filters.comparatives, filters.periodicity = 0, "Whole Period"
 	period = get_periods(filters)[0]
 	ledgers, _profile, _catalog = get_group(filters)

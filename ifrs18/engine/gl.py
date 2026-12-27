@@ -13,7 +13,7 @@ from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
 from erpnext.accounts.report.financial_statements import get_cost_centers_with_children
 from frappe import _
 from frappe.desk.reportview import build_match_conditions
-from frappe.query_builder.functions import Count, Sum
+from frappe.query_builder.functions import Coalesce, Count, Sum
 from frappe.utils import add_months, cint, cstr, flt, getdate, nowdate
 from pypika.terms import LiteralValue
 
@@ -82,6 +82,7 @@ def get_mappings(company, include_suggested=True):
 			fields=[
 				"account",
 				"status",
+				"approved_on",
 				"line_item",
 				"nature",
 				"function",
@@ -231,6 +232,7 @@ class Ledger:
 		self.mappings = core.resolve_mappings(self.accounts, get_mappings(company, self.include_suggested))
 		self.rules = get_function_rules(company)
 		self.ambiguous_fx = []
+		self.other_period_entries, self.undated_entries = set(), set()
 		self._conditions = None
 
 	# ----------------------------------------------------------------- queries
@@ -351,6 +353,7 @@ class Ledger:
 			.on(child.parent == parent.name)
 			.select(
 				parent.name.as_("reference"),
+				parent.from_date,
 				parent.posting_date,
 				child.from_line,
 				child.to_line,
@@ -358,16 +361,21 @@ class Ledger:
 				child.nature,
 			)
 			.where((parent.company == self.company) & (parent.docstatus == 1))
-			.where(parent.posting_date <= max(p["to_date"] for p in periods))
+			.where(Coalesce(parent.from_date, parent.posting_date) <= max(p["to_date"] for p in periods))
 			.where(parent.posting_date >= min(p["from_date"] for p in periods))
 			.run(as_dict=True)
 		)
-		return [
-			{**row, "key": period["key"]}
-			for row in rows
-			for period in periods
-			if period["from_date"] <= getdate(row.posting_date) <= period["to_date"]
-		]
+		result = []
+		for row in rows:
+			dates = (getdate(row.from_date) if row.from_date else None, getdate(row.posting_date))
+			matching = [p for p in periods if core.entry_applies(*dates, p)]
+			result += [{**row, "key": period["key"]} for period in matching]
+			if not matching and any(core.entry_overlaps(*dates, p) for p in periods):
+				self.other_period_entries.add(row.reference)
+			is_position = self.catalog[row.from_line]["statement"] == "Financial Position"
+			if matching and is_position and not row.from_date:
+				self.undated_entries.add(row.reference)
+		return result
 
 	# ----------------------------------------------------------------- exchange differences
 

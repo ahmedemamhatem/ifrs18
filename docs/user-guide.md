@@ -93,8 +93,13 @@ Example: 12,000 of interest on end-of-service benefits was posted to salaries.
 Enter amounts as they appear on the statement, so expenses are negative. Both lines must belong to the same statement. Use
 a separate row for the cash flow statement or the statement of financial position if they are affected too.
 
-An entry counts only in periods that contain its posting date. A balance sheet reclassification that still applies next
-year needs a new entry next year. Reclassifications are left out when a cost center or project filter is active.
+**Dates.** With a **Period Start**, the entry counts only in a statement for exactly that period, from the period start to the
+posting date. Balance sheet lines need one, because balances are cumulative and would otherwise count once in every period.
+Without it, the entry counts in every period that contains the posting date. If you report both quarters and the full year,
+create one dated entry for each. The report states how many entries belong to another period and were left out.
+
+An entry that still applies next year needs a new entry next year. Reclassifications are left out when a cost center or
+project filter is active.
 
 ## Performance measures
 
@@ -130,8 +135,9 @@ the group total for comparative years.
    non-controlling interests. Debits must equal credits.
 6. Enter the profit attributable to non-controlling interests on the elimination.
 
-An elimination counts only in periods that contain its date. Repeat continuing entries, such as the investment elimination, in
-every reporting period, including comparatives. Without submitted eliminations, the report states that it is a
+Eliminations follow the same date rule as [reclassifications](#reclassify-an-amount): enter a **Period Start** when an entry has balance
+sheet lines. Drafts already have one. Repeat continuing entries, such as the investment elimination, in every reporting
+period, including comparatives. Without submitted eliminations, the report states that it is a
 combination and not a consolidation.
 
 If the parent company also holds postings of its own, it appears as one of the columns.
@@ -182,6 +188,9 @@ account in use has no approved mapping.
 A weekly job compares up to 20 snapshots with the ledger, oldest check first. If a figure changed, the status becomes
 **Ledger Changed** and a high-severity row appears in the readiness report. Use **Compare With Ledger** to compare
 immediately.
+
+Snapshots, notes and eliminations hold figures of the whole company. Someone whose user permissions hide part of the ledger,
+for example by cost center, cannot open them.
 
 A changed mapping, profile or function rule also triggers the status if it changes the figures.
 

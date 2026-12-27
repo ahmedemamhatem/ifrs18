@@ -3,6 +3,7 @@
 
 """Tests of the calculation core. They need no site: python -m unittest ifrs18.tests.test_engine"""
 
+import datetime
 import random
 import unittest
 from datetime import date
@@ -500,6 +501,29 @@ class TestSuggestions(unittest.TestCase):
 		self.assertLess(result["confidence"], 50)
 		result = self.check("Deferred Obligations", "Liability", "", "BS_BORR_C", ("Loans",))
 		self.assertLess(result["confidence"], 50)
+
+	def test_entry_counts_in_one_period_only(self):
+		day = datetime.date
+		quarters = [
+			{"from_date": day(2026, m, 1), "to_date": to}
+			for m, to in (
+				(1, day(2026, 3, 31)),
+				(4, day(2026, 6, 30)),
+				(7, day(2026, 9, 30)),
+				(10, day(2026, 12, 31)),
+			)
+		]
+		year = {"from_date": day(2026, 1, 1), "to_date": day(2026, 12, 31)}
+		count = lambda *dates: sum(core.entry_applies(*dates, p) for p in [*quarters, year])
+		for period in [*quarters, year]:
+			self.assertEqual(count(period["from_date"], period["to_date"]), 1)
+		# a quarterly entry is left out of the year, and the report can say so
+		first = (day(2026, 1, 1), day(2026, 3, 31))
+		self.assertFalse(core.entry_applies(*first, year))
+		self.assertTrue(core.entry_overlaps(*first, year))
+		self.assertFalse(core.entry_overlaps(*first, quarters[1]))
+		# without a period start, the date decides
+		self.assertEqual(count(None, day(2026, 5, 10)), 2)
 
 	def test_every_suggestion_exists(self):
 		from ifrs18.engine import suggest as module

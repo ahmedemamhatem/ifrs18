@@ -126,6 +126,7 @@ DETAILS = {
 	"no_profile": "The company has no IFRS 18 profile.",
 	"unmapped": "{0} accounts are not mapped.",
 	"unapproved": "{0} accounts have no approved mapping.",
+	"changed_settings": "{0} settings changed after the last review. Have the basis of presentation note approved again.",
 	"no_evidence": "No reasons are recorded for the decision on main business activities.",
 	"unsure": "The guided setup contains answers marked as not sure.",
 	"no_answers": "The guided setup has not been completed.",
@@ -180,7 +181,10 @@ def evaluate(c):
 
 	answers = c["answers"]
 	test("classified", c["unmapped_result"], "unmapped")
-	test("approved", c["unapproved"], "unapproved")
+	if c["unapproved"]:
+		add("approved", FAIL, "unapproved", c["unapproved"])
+	else:
+		test("approved", c["changed_settings"], "changed_settings", JUDGEMENT)
 
 	if not c["profile_exists"]:
 		add("activities", FAIL, "no_profile")
