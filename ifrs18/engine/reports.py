@@ -11,7 +11,7 @@ from ifrs18.engine import cashflow, consolidate, core, position
 from ifrs18.engine.gl import Ledger, check_company, get_catalog, get_periods, get_profile
 
 MPM_STATEMENT = "Management-defined performance measures show management's view of one aspect of the financial performance of the entity as a whole. They are not necessarily comparable with measures of other entities that have similar labels or descriptions."
-VAGUE_LINES = ("OP_OTH_INC", "OP_OTH_EXP", "BS_OTH_C", "BS_OTH_NC", "BS_OTH_LC", "BS_OTH_LNC")
+VAGUE_LINES = ("OP_OTH_INC", "OP_OTH_EXP")
 
 
 def run(report, filters):
@@ -264,18 +264,15 @@ def financial_position(filters):
 	}
 
 
-def cash_flows(filters):
-	periods = get_periods(filters)
-	keys, ledger = keys_of(periods), Ledger(filters.company, filters)
-	movements = ledger.get_movements(periods)
-	facts = ledger.get_facts(periods, movements)
+def compute_cash_flows(ledger, periods, movements, facts, balances, **options):
+	keys = keys_of(periods)
 	records, cash_accounts = cashflow.cash_flow_records(
 		facts, movements, ledger.accounts, ledger.mappings, ledger.profile, ledger.catalog
 	)
 	records += cashflow.reclassification_records(ledger.get_reclassifications(periods), ledger.catalog)
 
 	closing, change = dict.fromkeys(keys, 0.0), dict.fromkeys(keys, 0.0)
-	for row in ledger.get_balances(periods):
+	for row in balances:
 		account = ledger.accounts[row["account"]]
 		if account.root_type in ("Income", "Expense"):
 			continue
@@ -286,9 +283,16 @@ def cash_flows(filters):
 		if row["account"] in cash_accounts:
 			change[row["key"]] += row["amount"]
 	opening = {key: closing[key] - change[key] for key in keys}
+	return cashflow.statement_of_cash_flows(records, opening, closing, keys, ledger.catalog, **options)
 
-	rows, totals = cashflow.statement_of_cash_flows(
-		records, opening, closing, keys, ledger.catalog, **options_of(filters)
+
+def cash_flows(filters):
+	periods = get_periods(filters)
+	keys, ledger = keys_of(periods), Ledger(filters.company, filters)
+	movements = ledger.get_movements(periods)
+	facts = ledger.get_facts(periods, movements)
+	rows, totals = compute_cash_flows(
+		ledger, periods, movements, facts, ledger.get_balances(periods), **options_of(filters)
 	)
 	currency = currency_of(filters.company)
 	return {
@@ -725,6 +729,13 @@ def group_notes(group):
 # --------------------------------------------------------------------------- readiness
 
 
+def vague_lines(facts):
+	"""Lines labelled "other" that hold more than 10% of operating expenses."""
+	expenses = sum(-f["amount"] for f in facts if f["category"] == core.OPERATING and f["amount"] < 0)
+	totals = [(code, sum(abs(f["amount"]) for f in facts if f["line"] == code)) for code in VAGUE_LINES]
+	return [(code, total) for code, total in totals if expenses and total > expenses * 0.1]
+
+
 def readiness(filters):
 	from ifrs18.engine.gl import get_used_accounts
 	from ifrs18.engine.suggest import has_type_conflict
@@ -815,18 +826,15 @@ def readiness(filters):
 				amount,
 			)
 
-	expenses = sum(-f["amount"] for f in facts if f["category"] == core.OPERATING and f["amount"] < 0)
-	for code in VAGUE_LINES[:2]:
-		total = sum(abs(f["amount"]) for f in facts if f["line"] == code)
-		if expenses and total > expenses * 0.1:
-			add(
-				"Medium",
-				_("{0} is more than 10% of operating expenses").format(line_label(ledger.catalog[code])),
-				_("Use a more informative label or disclose what it contains"),
-				"IFRS 18 Line Item",
-				code,
-				total,
-			)
+	for code, total in vague_lines(facts):
+		add(
+			"Medium",
+			_("{0} is more than 10% of operating expenses").format(line_label(ledger.catalog[code])),
+			_("Use a more informative label or disclose what it contains"),
+			"IFRS 18 Line Item",
+			code,
+			total,
+		)
 	for doctype, name in ledger.ambiguous_fx[:100]:
 		add(
 			"Low",
@@ -896,6 +904,27 @@ def readiness(filters):
 	}
 
 
+# review.py uses the helpers above, so it is imported when it is needed
+
+
+def compliance(filters):
+	from ifrs18.engine import review
+
+	return review.compliance(filters)
+
+
+def movements(filters):
+	from ifrs18.engine import review
+
+	return review.movements(filters)
+
+
+def intercompany(filters):
+	from ifrs18.engine import review
+
+	return review.intercompany_matching(filters)
+
+
 BUILDERS = {
 	"IFRS 18 Statement of Profit or Loss": profit_or_loss,
 	"IFRS 18 Statement of Comprehensive Income": comprehensive_income,
@@ -908,4 +937,7 @@ BUILDERS = {
 	"IFRS 18 Consolidated Profit or Loss": consolidated_profit_or_loss,
 	"IFRS 18 Consolidated Financial Position": consolidated_financial_position,
 	"IFRS 18 Readiness and Exceptions": readiness,
+	"IFRS 18 Compliance Check": compliance,
+	"IFRS 18 Unusual Movements": movements,
+	"IFRS 18 Intercompany Matching": intercompany,
 }

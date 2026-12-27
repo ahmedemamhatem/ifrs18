@@ -23,6 +23,19 @@ statements with a user who can see the whole company.
 Open **IFRS 18 Company Profile** and create one record for each company. For a group, the parent company's profile is
 used for the consolidated reports, because main business activities are judged for the reporting entity as a whole.
 
+### Use the guided setup
+
+Select **Guided Setup** in the list or on the profile. It asks up to nine questions, such as "Does the company lend to customers
+as a main business?", and shows figures from the last 12 months next to some of them.
+
+It then lists a recommended policy for each answer, with the reason and the paragraph. Nothing is saved until you select
+**Save to Profile**. The profile keeps every question, answer and reason, with the user and time, as evidence for your
+auditor.
+
+Choose *Not Sure* when you cannot answer yet. The app treats it as No, and the compliance check keeps showing it.
+
+The rest of this section explains each choice for anyone who fills in the profile by hand.
+
 ### Main business activities
 
 | Question | If yes, tick | Effect |
@@ -62,13 +75,23 @@ tick.
 Open the **IFRS 18 Account Mapping** list and select **Suggest Mappings**. The app drafts one mapping for each ledger account
 without one. Approved mappings are never changed.
 
-A suggestion looks at the account name first, then the account type, then the parent accounts. An account type that
-contradicts the root type is ignored, for example an expense account typed as "Bank".
+A suggestion uses this evidence:
+
+1. **Earlier approvals.** A reviewer approved an account with the same name, in this company or another one you can read.
+   Numbers and punctuation in the name are ignored. Three approvals in the same parent account also count.
+2. **Name, account type and parent accounts.** An account type that contradicts the root type is ignored, for example an
+   expense account typed as "Bank".
+3. **Use in the last two years.** Examples: depreciation entries, stock vouchers or customer balances. At least 80% of the
+   entries must agree. Accounts that only receive ordinary journals give no evidence.
+
+When use contradicts the name, confidence drops to 50% and the reason names both. Approve one company first: the others then
+start from its decisions.
 
 | Confidence | Meaning |
 |---|---|
-| 70% and above | The name or a reliable account type matched |
-| 50% to 69% | Matched through the parent account, or the account type was wrong |
+| 90% and above | Approved before under the same name, or the name and other evidence agree |
+| 70% to 89% | The name, a reliable account type, the account's group or its use matched |
+| 50% to 69% | Matched through the parent account, the account type was wrong, or two signals disagree |
 | Below 50% | No specific match, or only a broad parent group matched. Decide this one yourself |
 
 High confidence is not approval. A clear name can still describe something unusual.
@@ -122,3 +145,5 @@ You can rename and reorder a standard line. Its classification is fixed, and an 
 
 Open **IFRS 18 Readiness and Exceptions**. Clear every **High** row. Decide on each **Medium** row. **Low** rows are
 data quality notes.
+
+Then open **IFRS 18 Compliance Check** to see which requirements still need work.

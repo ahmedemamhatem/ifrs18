@@ -23,7 +23,7 @@ own documents, so ERPNext's own reports keep working exactly as before.
 - [How it works](#how-it-works)
 - [Compatibility](#compatibility)
 - [Installation](#installation)
-- [First statement in six steps](#first-statement-in-six-steps)
+- [First statement in seven steps](#first-statement-in-seven-steps)
 - [Limits](#limits)
 - [Documentation](#documentation)
 - [Development](#development)
@@ -43,11 +43,19 @@ own documents, so ERPNext's own reports keep working exactly as before.
 | Consolidated Profit or Loss | Company columns, eliminations and group total |
 | Consolidated Financial Position | Company columns, eliminations and group total |
 | Readiness and Exceptions | Everything that still needs a decision before you issue statements |
+| Compliance Check | 21 requirements with pass, fail or needs your judgement, the paragraph number and a link to the fix |
+| Unusual Movements | Large, new, stopped or reversed amounts, and accounts whose use changed after approval |
+| Intercompany Matching | What group companies recorded with each other, and where they disagree |
 
 It also includes:
 
-- **Mapping suggestions** from English and Arabic account names. Every suggestion shows its confidence and reason,
-  and stays a draft until a reviewer approves it.
+- **Guided setup** that asks plain questions, recommends a policy for each answer with the reason, and keeps the
+  answers as evidence for auditors.
+- **Mapping suggestions** from English and Arabic account names, earlier approvals in your companies and the vouchers
+  that post to the account. Every suggestion shows its confidence and reason, and stays a draft until a reviewer
+  approves it.
+- **Draft eliminations** for sales, expenses and balances that both group companies recorded.
+- **Draft notes** in English and Arabic, written from your figures and policies.
 - **Main business activities** for companies that invest or lend, including the case where the subtotal "profit
   before financing and income taxes" is not allowed.
 - **Exchange differences** traced through the voucher to the item that caused them.
@@ -106,15 +114,16 @@ bench --site <site> install-app ifrs18
 Back up the site and try the app on a copy first. Uninstalling removes the app's own documents and roles. Your
 ledger is not affected.
 
-## First statement in six steps
+## First statement in seven steps
 
 1. Give one person the role **IFRS 18 Manager** and another **IFRS 18 Reviewer**. Both also need an ERPNext
    accounting role that can read GL Entry reports.
-2. Create an **IFRS 18 Company Profile** and record the main business activities and policies.
+2. Open **IFRS 18 Company Profile**, select **Guided Setup** and answer the questions.
 3. Open **IFRS 18 Account Mapping** and select **Suggest Mappings**.
 4. Correct the drafts, low confidence first, and approve them.
 5. Open **IFRS 18 Readiness and Exceptions** and clear the high-severity rows.
 6. Open **IFRS 18 Statement of Profit or Loss**.
+7. Draft the notes, then open **IFRS 18 Compliance Check** to see what is left.
 
 The [setup guide](docs/setup-guide.md) explains each decision.
 
@@ -124,10 +133,12 @@ These are not included:
 
 - Insurance contracts (IFRS 17) and the detailed rules for hedging instruments
 - Translation of foreign subsidiaries. All companies in a consolidated report must share one currency
-- A consolidated cash flow statement, consolidated statement of changes in equity or automatic eliminations
+- A consolidated cash flow statement or consolidated statement of changes in equity
+- Automatic eliminations of investments in subsidiaries, unrealised profit and non-controlling interests. You enter
+  these yourself
 - XBRL filing, additional earnings per share measures and segment reporting
 - Costs capitalised into inventory or assets, in the note on expenses by nature. The report says so
-- The narrative notes. The app supplies the figures and the performance measure text you enter
+- Notes other than the five presentation notes the app drafts. You complete and approve each draft
 
 ## Documentation
 
@@ -146,7 +157,7 @@ These are not included:
 ## Development
 
 ```bash
-python -m unittest ifrs18.tests.test_engine ifrs18.tests.test_structure   # needs no site
+python -m unittest ifrs18.tests.test_engine ifrs18.tests.test_structure ifrs18.tests.test_review   # needs no site
 bench --site <test site> run-tests --app ifrs18                            # full suite
 ```
 

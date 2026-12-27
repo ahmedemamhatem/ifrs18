@@ -10,7 +10,7 @@ summaries in our own words. Use the official text for decisions.
 | Paragraph | Requirement | Covered | How |
 |---|---|---|---|
 | 47 | Five categories | Yes | Category of each line item |
-| 49-51, B30-B41 | Assess main business activities | Partly | You decide; the profile stores the decision and evidence and applies it |
+| 49-51, B30-B41 | Assess main business activities | Partly | You decide; the guided setup asks, stores the answers and evidence, and applies them. A draft note is written |
 | 52 | Operating is the residual category | Yes | Unmapped amounts go to operating on a visible line |
 | 53-54 | Investing category | Yes | Lines for associates, cash and stand-alone assets |
 | 55 | Investment with a main activity of investing; equity method stays in investing | Yes | Profile switches |
@@ -26,7 +26,7 @@ summaries in our own words. Use the official text for decisions.
 | 75 | Specific line items | Yes | Standard line items |
 | 76 | Attribution to owners and non-controlling interests | Partly | Consolidated report, from the amount entered on eliminations |
 | 78-81 | Expenses by nature, function or both | Yes | Profile setting and function rules |
-| 82 | Cost of sales on its own line; describe function lines | Partly | The line is separate; you write the description |
+| 82 | Cost of sales on its own line; describe function lines | Partly | The line is separate; the draft note marks where you write the description |
 | 83, B84 | Five natures by operating line | Partly | From expense accounts; capitalised costs are not traced |
 | B60-B62 | Gains and losses follow the asset or liability | Yes | Default mapping of disposal results |
 | B65-B68 | Exchange differences follow the item that caused them | Partly | Traced by voucher; unclear vouchers go to operating and are listed |
@@ -36,6 +36,7 @@ summaries in our own words. Use the official text for decisions.
 | Paragraph | Requirement | Covered | How |
 |---|---|---|---|
 | 41-43 | Aggregation, disaggregation and informative labels | Partly | You choose lines; the readiness report flags large "other" lines |
+| 31-32 | Comparative information | Partly | Up to four earlier years. The compliance check reports a missing previous year |
 | 86, 88-89 | Comprehensive income | Yes | Reclassifiable and not reclassifiable groups. Reclassification adjustments need separate accounts |
 | 96 | Current and non-current split | Partly | From the mapping. A loan with both parts needs two accounts or a reclassification |
 | 103-104 | Line items of the statement of financial position, with goodwill separate | Yes | Standard line items |
@@ -48,8 +49,8 @@ summaries in our own words. Use the official text for decisions.
 
 | Paragraph | Requirement | Covered | How |
 |---|---|---|---|
-| 117-120 | Identify the measures | No | You decide which subtotals used in public communication qualify |
-| 121-122 | One note with a clear statement | Yes | One report, with the statement at the top |
+| 117-120 | Identify the measures | Partly | The guided setup asks. You decide which subtotals used in public communication qualify |
+| 121-122 | One note with a clear statement | Yes | One report and one draft note, with the statement at the top |
 | 123 | Description, reason, calculation and reconciliation | Yes | Fields on the measure and a calculated reconciliation |
 | 123, B141 | Income tax effect and effect on non-controlling interests, per item | Yes | Rate, manual amount or none |
 | 124-125 | Explain changes and restate comparatives | Partly | Text field; comparatives use the current definition |
@@ -58,14 +59,22 @@ summaries in our own words. Use the official text for decisions.
 
 | Paragraph | Requirement | Covered | How |
 |---|---|---|---|
-| C1 | Effective date and early application | Yes | Profile date; you write the disclosure |
+| C1 | Effective date and early application | Yes | Profile date and a sentence in the draft note |
 | C2 | Retrospective application | Yes | The same mapping applies to comparative years |
-| C3 | Reconciliation of the comparative profit or loss | Yes | Transition Reconciliation |
+| C3 | Reconciliation of the comparative profit or loss | Yes | Transition Reconciliation and a draft note |
 | C4-C5 | Interim statements in the first year | Yes | Same reports with interim dates |
 | C6-C7 | One-time measurement option for some investments | No | Accounting change in the ledger |
 | IAS 34.16A(m) | Performance measures in interim reports | Yes | Same report with interim dates |
 | IAS 33.73B-73C | Additional per-share amounts | No | |
 
+## Consolidation
+
+| Paragraph | Requirement | Covered | How |
+|---|---|---|---|
+| IFRS 10.B86 | Eliminate transactions and balances within the group | Partly | Drafts for amounts both companies recorded through internal customers, suppliers and linked journals |
+| IFRS 10.B86 | Eliminate unrealised profit, and the investment against equity | Partly | You enter the elimination |
+
 ## Outside the scope
 
-IFRS 17 insurance contracts, IFRS 8 segments, XBRL tagging, translation of foreign operations, and narrative notes.
+IFRS 17 insurance contracts, IFRS 8 segments, XBRL tagging, translation of foreign operations, and notes other than the five
+presentation notes.

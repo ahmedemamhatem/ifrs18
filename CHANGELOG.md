@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- Compliance Check report: 21 requirements with a result, the paragraph number and a link to the fix
+- Guided setup that recommends policies and keeps the answers as evidence
+- Suggestions learn from approved mappings in all companies you can read, and look at the vouchers that post to
+  each account
+- Intercompany Matching report, and draft eliminations for amounts that both companies recorded
+- Draft notes in English and Arabic: basis of presentation, main business activities, expenses by nature,
+  performance measures and transition
+- Unusual Movements report, including accounts whose use changed after approval
+- The Excel pack now also contains the compliance check and the unusual movements
+
+Upgrade with `bench migrate`. Existing mappings, policies and documents do not change.
+
 ## 1.0.0
 
 First release, for ERPNext 15 and 16.

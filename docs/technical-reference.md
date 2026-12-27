@@ -7,12 +7,13 @@ For developers who maintain or extend the app.
 ```
 report/*.py, api.py            thin entry points
         |
-engine/reports.py              columns, rows, messages (Frappe)
+engine/reports.py  review.py   columns, rows, messages, figures for the notes (Frappe)
         |
-engine/gl.py                   read-only queries, permissions, FX voucher lookup (Frappe)
+engine/gl.py  group_gl.py      read-only queries, permissions, FX voucher lookup (Frappe)
         |
 engine/core.py  position.py    pure Python: no Frappe import, tested without a site
-       cashflow.py  consolidate.py  suggest.py
+       cashflow.py  consolidate.py  suggest.py  evidence.py
+       intercompany.py  alerts.py  advisor.py  checks.py  notes.py
 ```
 
 `compat.py` holds the differences between versions 15 and 16. Do not test the Frappe version anywhere else, except in `hooks.py`, which
@@ -30,12 +31,13 @@ loads before a site exists.
 | DocType | Notes |
 |---|---|
 | IFRS 18 Line Item | Seeded from `setup_data/line_items.json` on install and migrate |
-| IFRS 18 Company Profile | One per company |
+| IFRS 18 Company Profile | One per company. Child table IFRS 18 Setup Answer keeps the guided setup |
 | IFRS 18 Account Mapping | One per account. Suggested or Approved |
 | IFRS 18 Function Rule | Child table: Function Allocation |
 | IFRS 18 Reclassification | Submittable |
 | IFRS 18 Performance Measure | Child table with accounts, lines or fixed amounts |
-| IFRS 18 Elimination | Submittable, group company only |
+| IFRS 18 Elimination | Submittable, group company only. `source` is set on drafts from the matching report |
+| IFRS 18 Note | Submittable. English and Arabic text. Submission is blocked while `[[` is left |
 | IFRS 18 Statement Snapshot | Submittable. Stores rows and a SHA-256 fingerprint of codes and rounded amounts |
 
 ## Classification order
@@ -65,6 +67,23 @@ line. A wrong mapping can put an amount on the wrong line, but the total still a
 Non-operating results go directly to their cash flow line. Non-cash expenses are added back, and the opposite amount goes to
 the line of the related balance.
 
+## Suggestions
+
+`suggest.suggest` drafts from names and types. `evidence.improve` then applies approved mappings (`build_memory`, `recall`) and
+use (`find_usage`, rules in `USAGE_RULES`). Approved mappings come from `frappe.get_list`, so user permissions limit which
+companies are learned from.
+
+## Intercompany matching
+
+`group_gl.get_sides` returns what each company recorded with another, as debit minus credit. The two sides of a pair have
+opposite signs. `intercompany.match` compares them and `draft_rows` reverses the smaller amount on both sides, so a draft
+always balances. Purchases that go to a balance sheet account are eliminated against cost of sales.
+
+## Compliance check
+
+`review.compliance_figures` collects plain figures and `checks.evaluate` turns them into results. To add a check, add it to `CHECKS`,
+add its texts to `DETAILS` and add a figure. The tests require one result for each check, and an Arabic translation.
+
 ## Ledger queries
 
 - Excludes cancelled entries. Movements also exclude Period Closing Vouchers and opening entries.
@@ -78,6 +97,10 @@ the line of the related balance.
 |---|---|
 | `ifrs18.api.suggest_mappings` | POST, company read, create permission on mappings |
 | `ifrs18.api.approve_mappings` | POST, write permission on each mapping, reviewer role |
+| `ifrs18.api.get_setup_questions`, `preview_setup` | Company and profile read. Ledger hints also need report access to GL Entry |
+| `ifrs18.api.apply_setup` | POST, write or create permission on the profile |
+| `ifrs18.api.draft_eliminations` | POST, every company of the group, access to the report, create permission on eliminations |
+| `ifrs18.api.draft_notes`, `IFRS 18 Note.rewrite` | Company, access to the Compliance Check, create or write permission on notes |
 | `ifrs18.api.export_pack` | Company, access to each report, export permission on GL Entry |
 | `ifrs18.api.card_*` | Access to the related report |
 | `IFRS 18 Statement Snapshot.check_ledger` | Read permission on the snapshot |
@@ -107,5 +130,6 @@ test.
 ## Performance
 
 A statement runs one grouped query for each period, plus a voucher lookup when exchange differences are traced. The number of
-vouchers with exchange differences is the main cost on large sites. Speed has not been measured on a large ledger. Try your
+vouchers with exchange differences is the main cost on large sites. **Use Changed Since Approval** reads every entry of the approved
+accounts, grouped by voucher type. Speed has not been measured on a large ledger. Try your
 own data on a copy of the site first.

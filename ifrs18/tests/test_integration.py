@@ -98,7 +98,9 @@ class TestIFRS18(get_test_case()):
 		journal(cls.depreciation, cls.plant, 40, "Depreciation Entry")
 		# creating a company can commit, which would end the savepoint of a test
 		cls.group = make_company("IFRS18 Test Group", "I18G", is_group=1)
-		make_company("IFRS18 Test Child", "I18C", parent_company=cls.group)
+		cls.child = make_company("IFRS18 Test Child", "I18C", parent_company=cls.group)
+		for letter in ("A", "B"):
+			make_company(f"IFRS18 Test Group {letter}", f"I18{letter}", parent_company=cls.group)
 		api.suggest_mappings(COMPANY)
 
 	def setUp(self):
@@ -156,7 +158,7 @@ class TestIFRS18(get_test_case()):
 
 	def test_every_single_company_report_runs(self):
 		for report in BUILDERS:
-			if "Consolidated" not in report:
+			if "Consolidated" not in report and "Intercompany" not in report:
 				frappe.get_attr(
 					f"ifrs18.ifrs_18.report.{frappe.scrub(report)}.{frappe.scrub(report)}.execute"
 				)(self.args(comparatives=1))
@@ -246,6 +248,152 @@ class TestIFRS18(get_test_case()):
 		self.assertEqual(rows["PROFIT"]["group_total"], -10)
 		rows = {r["code"]: r for r in run("IFRS 18 Consolidated Financial Position", args)["data"]}
 		self.assertEqual(rows["TOTAL_ASSETS"]["group_total"], rows["TOTAL_EQUITY_LIABILITIES"]["group_total"])
+
+	def test_intercompany_journals_become_a_draft_elimination(self):
+		companies = [f"IFRS18 Test Group {x}" for x in ("A", "B")]
+		income = self.inter_company_journal(companies[0], "Earnest Money - I18A", "Sales - I18A")
+		cost = self.inter_company_journal(
+			companies[1], "Administrative Expenses - I18B", "Unsecured Loans - I18B", income.name
+		)
+		# ERPNext links the first journal back to the second
+		self.assertEqual(
+			frappe.db.get_value("Journal Entry", income.name, "inter_company_journal_entry_reference"),
+			cost.name,
+		)
+		for company in companies:
+			api.suggest_mappings(company)
+
+		args = self.args(company=self.group)
+		data = run("IFRS 18 Intercompany Matching", args)["data"]
+		self.assertEqual([(d["difference"], d["eliminated"]) for d in data], [(0, 100), (0, 100)])
+		draft = lambda: api.draft_eliminations(args["company"], args["from_date"], args["to_date"])
+		result = draft()
+		self.assertEqual((len(result["created"]), result["unmatched"]), (2, 0))
+		self.assertEqual(draft()["created"], result["created"])  # replaced, not repeated
+		before = self.group_total("PROFIT")
+		for name in result["created"]:
+			doc = frappe.get_doc("IFRS 18 Elimination", name)
+			self.assertEqual((doc.docstatus, doc.total_debit, doc.total_credit), (0, 100, 100))
+			doc.submit()
+		self.assertEqual(self.group_total("PROFIT"), before)
+		self.assertFalse(self.group_total("OP_REV"))
+		kept = draft()
+		self.assertEqual((kept["created"], len(kept["kept"])), ([], 2))
+
+	def test_invoice_and_party_queries(self):
+		from ifrs18.engine import group_gl
+		from ifrs18.engine.review import get_pairs
+
+		internal = {("Customer", "X"): "IFRS18 Test Group B"}
+		with patch.object(group_gl, "get_internal_parties", return_value=internal):
+			self.assertEqual(get_pairs(frappe._dict(self.args(company=self.group)))[0], [])
+
+	def inter_company_journal(self, company, debit, credit, reference=None):
+		amount = 100
+		cost_center = frappe.get_cached_value("Company", company, "cost_center")
+		doc = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"voucher_type": "Inter Company Journal Entry",
+				"company": company,
+				"posting_date": nowdate(),
+				"inter_company_journal_entry_reference": reference,
+				"accounts": [
+					{"account": debit, "debit_in_account_currency": amount, "cost_center": cost_center},
+					{"account": credit, "credit_in_account_currency": amount, "cost_center": cost_center},
+				],
+			}
+		).insert()
+		doc.submit()
+		return doc
+
+	def group_total(self, code):
+		rows = run("IFRS 18 Consolidated Profit or Loss", self.args(company=self.group))["data"]
+		return next((r["group_total"] for r in rows if r["code"] == code), 0)
+
+	def test_suggestions_learn_from_another_company(self):
+		mapping = frappe.get_doc("IFRS 18 Account Mapping", {"account": f"Marketing Expenses - {ABBR}"})
+		self.assertEqual(mapping.line_item, "OP_SELL")
+		mapping.update({"line_item": "OP_RND", "function": "Research and Development"})
+		mapping.save()
+		api.approve_mappings([mapping.name])
+		api.suggest_mappings(self.child)
+		learned = frappe.get_doc("IFRS 18 Account Mapping", {"account": "Marketing Expenses - I18C"})
+		self.assertEqual((learned.line_item, learned.status), ("OP_RND", "Suggested"))
+		self.assertIn("approved before", learned.reason)
+
+	def answers(self, **values):
+		return {
+			"invests_in_financial_assets": "No",
+			"invests_in_property": "No",
+			"provides_financing": "No",
+			"cost_view": "By type of cost",
+			"can_trace_fx": "Yes",
+			"zakat": "With income tax",
+			"publishes_measures": "No",
+			**values,
+		}
+
+	def test_guided_setup(self):
+		questions = api.get_setup_questions(COMPANY)["questions"]
+		self.assertEqual(
+			{q["code"] for q in questions} - set(self.answers()),
+			{"cash_relates_to_financing", "keep_subtotal"},
+		)
+		preview = api.preview_setup(COMPANY, json.dumps(self.answers()))
+		self.assertEqual(len(preview), len(self.answers()))
+		self.assertFalse(frappe.db.exists("IFRS 18 Company Profile", COMPANY))
+		api.apply_setup(COMPANY, json.dumps(self.answers()), "A trading company", None, 15)
+		profile = frappe.get_doc("IFRS 18 Company Profile", COMPANY)
+		self.assertEqual((profile.expense_presentation, profile.tax_rate), ("By Nature", 15))
+		self.assertEqual((len(profile.answers), profile.assessed_by), (7, "Administrator"))
+		self.assertRaises(frappe.ValidationError, api.apply_setup, COMPANY, {"zakat": "No zakat"})
+		with patch("frappe.has_permission", side_effect=frappe.PermissionError):
+			self.assertRaises(frappe.PermissionError, api.apply_setup, COMPANY, self.answers())
+
+	def compliance(self):
+		return {r["code"]: r["level"] for r in run("IFRS 18 Compliance Check", self.args())["data"]}
+
+	def test_compliance_check_follows_the_work(self):
+		before = self.compliance()
+		self.assertEqual((before["activities"], before["notes"]), ("Fail", "Fail"))
+		self.assertEqual((before["position"], before["cash_flow"], before["subtotals"]), ("Pass",) * 3)
+		args = self.args()
+		api.apply_setup(COMPANY, self.answers(), "A trading company", args["from_date"])
+		names = frappe.get_all("IFRS 18 Account Mapping", filters={"company": COMPANY}, pluck="name")
+		api.approve_mappings(names)
+		result = api.draft_notes(COMPANY, args["from_date"], args["to_date"])
+		self.assertEqual(len(result["created"]), 2)  # basis of presentation and transition
+		self.assertEqual(api.draft_notes(COMPANY, args["from_date"], args["to_date"])["created"], [])
+		middle = self.compliance()
+		self.assertEqual((middle["activities"], middle["approved"]), ("Pass", "Pass"))
+		self.assertEqual((middle["notes"], middle["measures"]), ("Needs Your Judgement", "Pass"))
+		for name in result["created"]:
+			frappe.get_doc("IFRS 18 Note", name).submit()
+		self.assertEqual(self.compliance()["notes"], "Pass")
+
+	def test_note_with_open_parts_cannot_be_submitted(self):
+		args = self.args()
+		api.draft_notes(COMPANY, args["from_date"], args["to_date"])
+		note = frappe.get_doc(
+			"IFRS 18 Note", {"company": COMPANY, "note_type": "Operating Expenses by Nature", "docstatus": 0}
+		)
+		self.assertIn("<table", note.text_en)
+		self.assertIn("40.00", note.text_ar)
+		self.assertRaises(frappe.ValidationError, note.submit)
+		note.reload()
+		note.text_en = "Changed"
+		note.save()
+		note.rewrite()
+		self.assertIn("40.00", note.text_en)
+
+	def test_unusual_movements(self):
+		names = frappe.get_all("IFRS 18 Account Mapping", filters={"company": COMPANY}, pluck="name")
+		api.approve_mappings(names)
+		rows = run("IFRS 18 Unusual Movements", self.args())["data"]
+		found = {r["account"]: r for r in rows}
+		self.assertEqual((found[self.sales]["change"], found[self.sales]["percent"]), (900, None))
+		self.assertTrue(all(r["level"] in ("High", "Medium") for r in rows))
 
 	def test_seed_keeps_user_labels(self):
 		frappe.db.set_value("IFRS 18 Line Item", "OP_ADMIN", "label", "Overheads")

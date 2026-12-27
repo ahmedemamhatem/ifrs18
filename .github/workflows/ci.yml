@@ -94,7 +94,7 @@ jobs:
           }
           bench --site test_site uninstall-app ifrs18 --yes --no-backup --dry-run
           echo "DocTypes and roles after a dry run: $(count)"
-          test "$(count)" = "12 2"
+          test "$(count)" = "14 2"
           bench --site test_site uninstall-app ifrs18 --yes --no-backup
           echo "DocTypes and roles after uninstall: $(count)"
           test "$(count)" = "0 0"

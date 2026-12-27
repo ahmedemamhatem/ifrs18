@@ -22,7 +22,7 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Tests that need no site
-        run: python -m unittest ifrs18.tests.test_engine ifrs18.tests.test_structure -v
+        run: python -m unittest ifrs18.tests.test_engine ifrs18.tests.test_structure ifrs18.tests.test_review -v
       - name: JavaScript syntax
         run: find ifrs18 -name "*.js" -print0 | xargs -0 -n1 node --check
       - name: Semgrep

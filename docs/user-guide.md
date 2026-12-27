@@ -42,10 +42,42 @@ flow, while its depreciation is an operating expense.
 1. Post the period in ERPNext as usual.
 2. Run **Suggest Mappings** if accounts were added, and approve the drafts.
 3. Open **Readiness and Exceptions** and clear the high-severity rows.
-4. Enter reclassifications and, for a group, eliminations.
-5. Review the statements with **Use Unapproved Mappings** turned off.
-6. Create a snapshot of each statement you issue.
-7. Export or print.
+4. Open **Unusual Movements** and explain or correct each row.
+5. Enter reclassifications and, for a group, eliminations.
+6. Draft the notes, complete them and have them approved.
+7. Open **Compliance Check** and work through the failures.
+8. Review the statements with **Use Unapproved Mappings** turned off.
+9. Create a snapshot of each statement you issue.
+10. Export or print.
+
+## Check compliance
+
+**IFRS 18 Compliance Check** tests 21 requirements for one company and period.
+
+| Result | Meaning |
+|---|---|
+| Fail | The app found a problem. Select the link in **Where to Fix It** |
+| Needs Your Judgement | The app cannot decide this. Read the finding and decide |
+| Pass | The test found no exception |
+| Does Not Apply | The company or period does not need it |
+
+A pass covers only what the app can test. It is not a certificate of compliance, and an auditor may reach a different
+conclusion.
+
+## Find unusual movements
+
+**IFRS 18 Unusual Movements** compares every account with the same period last year.
+
+| Finding | Usual cause |
+|---|---|
+| New This Period | A new account, or a posting in the wrong account |
+| No Longer Used | A missing entry, or a stopped activity |
+| Changed Sign | An error, a reversal or a wrong mapping |
+| Large Change | Business change that needs an explanation |
+| Use Changed Since Approval | Other vouchers or parties now post to an approved account |
+
+**Change in Percent** starts at 25. **Ignore Changes Below** is 0.5% of the largest line when you leave it empty. The last
+finding needs at least 10 entries before and 10 after the approval.
 
 ## Reclassify an amount
 
@@ -92,15 +124,55 @@ the group total for comparative years.
 
 1. Each company needs its own approved mappings.
 2. All companies must use the same currency.
-3. Create an **IFRS 18 Elimination** for the parent: intercompany sales, balances, unrealised profit, the investment
-   against the subsidiary's equity, and non-controlling interests. Debits must equal credits.
-4. Enter the profit attributable to non-controlling interests on the elimination.
+3. Open **IFRS 18 Intercompany Matching** and settle the differences (see below).
+4. Select **Draft Eliminations**, then review and submit the drafts.
+5. Create an **IFRS 18 Elimination** for the rest: unrealised profit, the investment against the subsidiary's equity, and
+   non-controlling interests. Debits must equal credits.
+6. Enter the profit attributable to non-controlling interests on the elimination.
 
 An elimination counts only in periods that contain its date. Repeat continuing entries, such as the investment elimination, in
 every reporting period, including comparatives. Without submitted eliminations, the report states that it is a
 combination and not a consolidation.
 
 If the parent company also holds postings of its own, it appears as one of the columns.
+
+### Match intercompany transactions
+
+**IFRS 18 Intercompany Matching** compares what both companies recorded. It finds:
+
+- Sales and purchase invoices with a customer or supplier that is marked as internal and represents a group company
+- Balances with those customers and suppliers
+- Journals of type *Inter Company Journal Entry* that are linked to each other
+
+| Status | What to do |
+|---|---|
+| Matched | Nothing. It is ready to eliminate |
+| Different Amounts | Agree the difference. Only the amount both companies recorded is eliminated |
+| Only One Company Recorded It | Record the missing side, or mark the customer or supplier as internal |
+
+**Draft Eliminations** creates up to two drafts: one for sales and expenses and one for balances. Drafting again for the same
+period replaces the drafts and never touches a submitted entry.
+
+- Transactions that are not marked as internal cannot be found.
+- Goods bought within the group may still be in inventory with the seller's profit inside. The report shows the amount bought.
+  Work out the unrealised profit and add it yourself.
+- If you already entered these eliminations by hand, do not submit the drafts as well.
+
+## Write the notes
+
+Open the **IFRS 18 Note** list and select **Draft Notes**. The app writes each note the company needs, in English and Arabic.
+
+| Note | Drafted when |
+|---|---|
+| Basis of Presentation | Always |
+| Main Business Activities | The company invests or lends as a main business |
+| Operating Expenses by Nature | Expenses are shown by function or mixed |
+| Performance Measures | At least one measure is set up |
+| Transition to IFRS 18 | The first year of application |
+
+Parts that only you can write are marked `[[ like this ]]`. A note cannot be submitted while a mark is left. **Rewrite From
+Figures** replaces the text of a draft after the ledger or the policies changed. Figures in a submitted note do not change by
+themselves.
 
 ## Freeze an issued statement
 
@@ -115,7 +187,7 @@ A changed mapping, profile or function rule also triggers the status if it chang
 
 ## Export and print
 
-**Export Full Pack** downloads one Excel file with nine sheets: every single-company report. You need export
+**Export Full Pack** downloads one Excel file with eleven sheets: every single-company report. You need export
 permission on GL Entry. **Print** or **PDF** in the report menu uses the statement layout.
 
 ## Common questions

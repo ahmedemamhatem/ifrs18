@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "creation": "2026-12-27 20:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "question_code",
+  "question",
+  "answer",
+  "effect",
+  "paragraph"
+ ],
+ "fields": [
+  {
+   "fieldname": "question_code",
+   "fieldtype": "Data",
+   "label": "Question Code",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Small Text",
+   "label": "Question",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Data",
+   "label": "Answer",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Small Text",
+   "label": "Effect",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "paragraph",
+   "fieldtype": "Data",
+   "label": "Paragraph",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "IFRS 18",
+ "name": "IFRS 18 Setup Answer",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

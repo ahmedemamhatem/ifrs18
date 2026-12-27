@@ -30,7 +30,13 @@
   "interest_received_category",
   "interest_paid_category",
   "column_7",
-  "dividends_received_category"
+  "dividends_received_category",
+  "section_8",
+  "assessed_by",
+  "column_9",
+  "assessed_on",
+  "section_10",
+  "answers"
  ],
  "fields": [
   {
@@ -193,11 +199,49 @@
    "label": "Dividends Received",
    "options": "Automatic\nOperating\nInvesting\nFinancing",
    "default": "Automatic"
+  },
+  {
+   "fieldname": "section_8",
+   "fieldtype": "Section Break",
+   "label": "Guided Setup",
+   "description": "Answers given in the guided setup, kept as evidence. Use the Guided Setup button to change them.",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "assessed_by",
+   "fieldtype": "Link",
+   "label": "Assessed By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessed_on",
+   "fieldtype": "Datetime",
+   "label": "Assessed On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "answers",
+   "fieldtype": "Table",
+   "label": "Answers",
+   "options": "IFRS 18 Setup Answer",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-27 12:00:00.000000",
+ "modified": "2026-12-27 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "IFRS 18",
  "name": "IFRS 18 Company Profile",

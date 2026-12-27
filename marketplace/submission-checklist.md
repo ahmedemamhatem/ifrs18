@@ -16,6 +16,7 @@
 
 - [ ] Install on a test site for each version
 - [ ] Open every report in English and Arabic, print one, export the pack
+- [ ] Run the guided setup, draft the notes and draft the eliminations of a group
 - [ ] Have an accountant review the mappings and statements of one real company, on a copy of its site
 - [ ] Measure report speed on the largest ledger you have
 - [ ] Uninstall from the test site
@@ -25,6 +26,6 @@
 - [ ] Logo: `ifrs18/public/images/ifrs18-logo.png`, square, 512 × 512, no text
 - [ ] Summary and description from `listing.md`
 - [ ] Working links for website, documentation, support, privacy and terms
-- [ ] Screenshots with invented data only: profit or loss, cash flows, transition reconciliation, readiness, mapping list
+- [ ] Screenshots with invented data only: profit or loss, cash flows, transition reconciliation, readiness, compliance check, guided setup, mapping list
 - [ ] Add a version for each supported Frappe version, both from `main`
 - [ ] Mark the app as ready for review in the Frappe Cloud dashboard

@@ -15,7 +15,8 @@ MODULE = APP / "ifrs_18"
 CORE_DOCTYPES = {"Company", "Account", "Cost Center", "Currency", "User", "Finance Book"}
 FIELDTYPES = {
 	"Check", "Column Break", "Currency", "Data", "Date", "Datetime", "HTML", "Int", "Link", "Long Text",
-	"Percent", "Section Break", "Select", "Small Text", "Table",
+	"Percent", "Section Break", "Select", "Small Text",
+	"Text Editor", "Table",
 }  # fmt: skip
 ROLES = {"System Manager", "IFRS 18 Manager", "IFRS 18 Reviewer", "Accounts Manager", "Auditor"}
 
@@ -177,6 +178,35 @@ class TestDocuments(unittest.TestCase):
 				self.assertIn(name, roles_and_types, path.name)
 
 
+class TestReviewTexts(unittest.TestCase):
+	def test_checks_point_to_real_targets(self):
+		from ifrs18.engine import checks
+
+		for code, (_paragraph, _title, (target, name)) in checks.CHECKS.items():
+			known = {"Report": set(REPORTS), "List": set(DOCTYPES), "Profile": {None}}[target]
+			self.assertIn(name, known, code)
+
+	def test_note_types_and_answers_match_the_doctypes(self):
+		from ifrs18.engine import advisor, intercompany, notes
+
+		def options(doctype, fieldname):
+			field = next(f for f in DOCTYPES[doctype]["fields"] if f["fieldname"] == fieldname)
+			return [o for o in (field.get("options") or "").split("\n") if o]
+
+		self.assertEqual(options("IFRS 18 Note", "note_type"), list(notes.NOTE_TYPES))
+		self.assertEqual(
+			options("IFRS 18 Elimination", "source"), [intercompany.RESULT, intercompany.BALANCE]
+		)
+		for answer in ({"provides_financing": "Yes"}, {"provides_financing": "No"}):
+			for index in range(3):
+				answers = {
+					q["code"]: q["options"][min(index, len(q["options"]) - 1)] for q in advisor.QUESTIONS
+				}
+				for row in advisor.recommend({**answers, **answer}):
+					if row["field"] and isinstance(row["value"], str):
+						self.assertIn(row["value"], options("IFRS 18 Company Profile", row["field"]))
+
+
 class TestTranslations(unittest.TestCase):
 	PLACEHOLDER = re.compile(r"\{\d+\}")
 
@@ -229,6 +259,11 @@ class TestTranslations(unittest.TestCase):
 		found |= {x["label"] for x in workspace["links"] + workspace["shortcuts"]}
 		found |= {card["label"] for card in load("number_card").values()}
 		found |= {"High", "Medium", "Low", "Whole Period", "Yearly", "Half-Yearly", "Quarterly", "Monthly"}
+		from ifrs18.engine import advisor, alerts, checks, intercompany
+
+		found |= advisor.all_texts() | checks.all_texts()
+		found |= {alerts.NEW, alerts.STOPPED, alerts.SIGN, alerts.LARGE, alerts.USE, "Invoices", "Journals"}
+		found |= {intercompany.MATCHED, intercompany.DIFFERENT, intercompany.ONE_SIDED}
 		return found | set(REPORTS) | set(DOCTYPES)
 
 

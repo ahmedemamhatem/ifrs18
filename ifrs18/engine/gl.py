@@ -13,11 +13,12 @@ from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
 from erpnext.accounts.report.financial_statements import get_cost_centers_with_children
 from frappe import _
 from frappe.desk.reportview import build_match_conditions
-from frappe.query_builder.functions import Sum
-from frappe.utils import cint, cstr, flt, getdate
+from frappe.query_builder.functions import Count, Sum
+from frappe.utils import add_months, cint, cstr, flt, getdate, nowdate
 from pypika.terms import LiteralValue
 
 from ifrs18.engine import core
+from ifrs18.engine.evidence import LEARNED_FIELDS
 
 MAX_COMPARATIVES = 4
 MAX_COLUMNS = 24
@@ -46,6 +47,8 @@ def get_profile(company):
 	profile["tax_rate"] = flt(values.get("tax_rate"))
 	profile["first_application_date"] = values.get("first_application_date")
 	profile["exists"] = bool(name)
+	profile["evidence"] = values.get("activity_evidence")
+	profile["answers"] = {row["question_code"]: row["answer"] for row in values.get("answers") or []}
 	return profile
 
 
@@ -110,6 +113,69 @@ def get_used_accounts(company):
 		.run()
 	)
 	return sorted(row[0] for row in rows if row[0])
+
+
+def get_learned_mappings(company, accounts):
+	"""Approved mappings of every company this user can read, as evidence for new suggestions."""
+	learned = frappe.get_list(
+		"IFRS 18 Account Mapping",
+		filters={"status": "Approved", "is_group": 0},
+		fields=["account", "account_name", "root_type", *LEARNED_FIELDS],
+		order_by="account asc",
+		limit_page_length=0,
+	)
+	for mapping in learned:
+		# groups of other companies are not comparable, so only the name counts there
+		mapping.parent_account = (accounts.get(mapping.account) or {}).get("parent_account")
+	return learned
+
+
+def get_usage(company):
+	"""How each account is used: entries by voucher, journal type and party type in the last two years."""
+	gle, journal = frappe.qb.DocType("GL Entry"), frappe.qb.DocType("Journal Entry")
+	rows = (
+		frappe.qb.from_(gle)
+		.left_join(journal)
+		.on((gle.voucher_type == "Journal Entry") & (gle.voucher_no == journal.name))
+		.select(
+			gle.account,
+			gle.voucher_type,
+			gle.party_type,
+			journal.voucher_type.as_("subtype"),
+			Count(gle.name).as_("entries"),
+		)
+		.where((gle.company == company) & (gle.is_cancelled == 0))
+		.where(gle.posting_date >= add_months(nowdate(), -24))
+		.where(gle.voucher_type != "Period Closing Voucher")
+		.groupby(gle.account, gle.voucher_type, gle.party_type, journal.voucher_type)
+		.run(as_dict=True)
+	)
+	usage = defaultdict(list)
+	for row in rows:
+		usage[row.account].append(row)
+	return usage
+
+
+def get_usage_since_approval(company):
+	"""Entries of each approved account, split into those made before and after the approval."""
+	gle, mapping = frappe.qb.DocType("GL Entry"), frappe.qb.DocType("IFRS 18 Account Mapping")
+	usage = defaultdict(lambda: ([], []))
+	for index, condition in enumerate(
+		(gle.creation <= mapping.approved_on, gle.creation > mapping.approved_on)
+	):
+		for row in (
+			frappe.qb.from_(gle)
+			.join(mapping)
+			.on(gle.account == mapping.account)
+			.select(gle.account, gle.voucher_type, gle.party_type, Count(gle.name).as_("entries"))
+			.where((gle.company == company) & (gle.is_cancelled == 0) & (mapping.status == "Approved"))
+			.where(gle.voucher_type != "Period Closing Voucher")
+			.where(condition)
+			.groupby(gle.account, gle.voucher_type, gle.party_type)
+			.run(as_dict=True)
+		):
+			usage[row.account][index].append(row)
+	return usage
 
 
 def get_function_rules(company):

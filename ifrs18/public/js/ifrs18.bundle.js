@@ -65,6 +65,17 @@ ifrs18.get_report = function (config = {}) {
 			});
 		}
 	}
+	if (settings.movements) {
+		filters.push(
+			{ fieldname: "threshold", label: __("Change in Percent"), fieldtype: "Percent", default: 25 },
+			{
+				fieldname: "minimum_amount",
+				label: __("Ignore Changes Below"),
+				fieldtype: "Float",
+				description: __("Leave empty for 0.5% of the largest line."),
+			}
+		);
+	}
 	const checks = [["include_default_book_entries", __("Include Default Book Entries"), 1]];
 	if (settings.options?.includes("gross_profit")) {
 		checks.push(["show_gross_profit", __("Show Gross Profit"), 1]);
@@ -88,6 +99,9 @@ ifrs18.get_report = function (config = {}) {
 		formatter: ifrs18.format_cell,
 		onload(report) {
 			report.page.add_inner_button(__("Export Full Pack"), () => ifrs18.export_pack(report));
+			if (settings.eliminations && frappe.model.can_create("IFRS 18 Elimination")) {
+				report.page.add_inner_button(__("Draft Eliminations"), () => ifrs18.draft_eliminations(report));
+			}
 		},
 	};
 };
@@ -103,8 +117,22 @@ ifrs18.get_current_year = function () {
 ifrs18.format_cell = function (value, row, column, data, default_formatter) {
 	if (!data) return default_formatter(value, row, column, data);
 	if (column.fieldname === "severity") {
-		const colour = { High: "red", Medium: "orange", Low: "blue" }[data.level] || "gray";
+		const colours = {
+			High: "red",
+			Medium: "orange",
+			Low: "blue",
+			Fail: "red",
+			"Needs Your Judgement": "orange",
+			Pass: "green",
+		};
+		const colour = colours[data.level] || "gray";
 		return `<span class="indicator-pill ${colour}">${frappe.utils.escape_html(value || "")}</span>`;
+	}
+	if (column.fieldname === "open") {
+		if (!value) return "";
+		// type and name are read from data attributes, never placed inside a script
+		const [type, name, text] = [data.open_type, data.open_name, value].map(frappe.utils.escape_html);
+		return `<a class="ifrs18-open" data-type="${type}" data-name="${name}">${text}</a>`;
 	}
 	if (column.fieldname === "label") {
 		column = { ...column, is_tree: true };
@@ -148,6 +176,169 @@ $(document).on("click", "a.ifrs18-ledger", function (event) {
 	event.preventDefault();
 	ifrs18.open_ledger($(this).attr("data-account"));
 });
+
+ifrs18.open_target = function (type, name) {
+	const company = frappe.query_report.get_filter_value("company");
+	if (type === "Form") return frappe.set_route("Form", "IFRS 18 Company Profile", name);
+	frappe.route_options = name === "IFRS 18 Line Item" ? {} : { company };
+	if (type === "List") return frappe.set_route("List", name);
+	for (const fieldname of ["from_date", "to_date"]) {
+		frappe.route_options[fieldname] = frappe.query_report.get_filter_value(fieldname);
+	}
+	frappe.set_route("query-report", name);
+};
+
+$(document).on("click", "a.ifrs18-open", function (event) {
+	event.preventDefault();
+	ifrs18.open_target($(this).attr("data-type"), $(this).attr("data-name"));
+});
+
+ifrs18.draft_eliminations = function (report) {
+	const { company, from_date, to_date, finance_book } = report.get_values() || {};
+	if (!company) return;
+	frappe.confirm(
+		__("Draft eliminations for {0}? Earlier drafts for this period are replaced. Nothing is submitted.", [
+			frappe.utils.escape_html(company),
+		]),
+		() =>
+			frappe
+				.call({
+					method: "ifrs18.api.draft_eliminations",
+					args: { company, from_date, to_date, finance_book },
+					freeze: true,
+				})
+				.then(({ message }) => {
+					const lines = [__("{0} drafts are ready to review.", [message.created.length])];
+					if (message.kept.length) {
+						lines.push(__("{0} submitted eliminations were kept.", [message.kept.length]));
+					}
+					if (message.unmatched) {
+						lines.push(__("{0} rows do not match and need your attention.", [message.unmatched]));
+					}
+					frappe.msgprint({
+						title: __("Draft Eliminations"),
+						message: lines.join("<br>"),
+						primary_action: {
+							label: __("Open Eliminations"),
+							action() {
+								frappe.msg_dialog?.hide();
+								frappe.route_options = { company };
+								frappe.set_route("List", "IFRS 18 Elimination");
+							},
+						},
+					});
+				})
+	);
+};
+
+/** Ask the setup questions, show the recommendations, and save them after the user confirms. */
+ifrs18.guided_setup = function (company, on_saved) {
+	frappe
+		.call({ method: "ifrs18.api.get_setup_questions", args: { company }, freeze: true })
+		.then(({ message }) => {
+			const escape = frappe.utils.escape_html;
+			const fields = message.questions.map((question) => ({
+				fieldname: question.code,
+				label: question.label,
+				fieldtype: "Select",
+				options: [{ value: "", label: "" }, ...question.options],
+				default: question.answer || "",
+				depends_on: question.parent ? `eval:doc.${question.parent} === "Yes"` : undefined,
+				mandatory_depends_on: question.parent
+					? `eval:doc.${question.parent} === "Yes"`
+					: undefined,
+				reqd: question.parent ? 0 : 1,
+				description: escape(
+					[question.hint, `IFRS 18: ${question.paragraph}`].filter(Boolean).join(" · ")
+				),
+			}));
+			fields.push(
+				{ fieldtype: "Section Break" },
+				{
+					fieldname: "evidence",
+					label: __("Reasons for the main business activities"),
+					fieldtype: "Small Text",
+					default: message.evidence,
+					reqd: 1,
+				},
+				{
+					fieldname: "first_application_date",
+					label: __("First Application Date"),
+					fieldtype: "Date",
+					default: message.first_application_date,
+					reqd: 1,
+				},
+				{ fieldtype: "Column Break" },
+				{
+					fieldname: "tax_rate",
+					label: __("Statutory Tax Rate"),
+					fieldtype: "Percent",
+					default: message.tax_rate,
+				}
+			);
+			const dialog = new frappe.ui.Dialog({
+				title: `${__("Guided Setup")}: ${escape(company)}`,
+				size: "large",
+				fields,
+				primary_action_label: __("Show Recommendations"),
+				primary_action(values) {
+					const answers = {};
+					for (const question of message.questions) {
+						const is_asked = !question.parent || values[question.parent] === "Yes";
+						if (is_asked && values[question.code]) answers[question.code] = values[question.code];
+					}
+					frappe
+						.call({ method: "ifrs18.api.preview_setup", args: { company, answers }, freeze: true })
+						.then(({ message }) => {
+							dialog.hide();
+							ifrs18.confirm_setup(company, answers, values, message, dialog, on_saved);
+						});
+				},
+			});
+			dialog.show();
+		});
+};
+
+ifrs18.confirm_setup = function (company, answers, values, rows, questions, on_saved) {
+	const dialog = new frappe.ui.Dialog({
+		title: __("Recommended Policies"),
+		size: "extra-large",
+		fields: [{ fieldname: "table", fieldtype: "HTML" }],
+		primary_action_label: __("Save to Profile"),
+		primary_action() {
+			frappe
+				.call({
+					method: "ifrs18.api.apply_setup",
+					args: {
+						company,
+						answers,
+						evidence: values.evidence,
+						first_application_date: values.first_application_date,
+						tax_rate: values.tax_rate,
+					},
+					freeze: true,
+				})
+				.then(({ message }) => {
+					dialog.hide();
+					frappe.show_alert({ message: __("Profile saved"), indicator: "green" });
+					on_saved?.(message);
+				});
+		},
+		secondary_action_label: __("Back"),
+		secondary_action() {
+			dialog.hide();
+			questions.show();
+		},
+	});
+	const table = $("<table class='table table-bordered'>").appendTo(dialog.get_field("table").$wrapper.empty());
+	const add_row = (cells, tag) => {
+		const line = $("<tr>").appendTo(table);
+		cells.forEach((text) => line.append($(tag).text(text || "")));
+	};
+	add_row([__("Setting"), __("Recommended"), __("Current"), __("Reason"), __("Paragraph")], "<th>");
+	rows.forEach((row) => add_row([row.setting, row.value, row.current, row.reason, row.paragraph], "<td>"));
+	dialog.show();
+};
 
 ifrs18.export_pack = function (report) {
 	const filters = report.get_values();
